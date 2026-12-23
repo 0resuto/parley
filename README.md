@@ -146,6 +146,7 @@ test/                         # unit and widget tests (mirrors lib/)
 dart format .
 flutter analyze
 flutter test
+flutter test --coverage
 ```
 
 For release builds use `flutter build apk --release --split-per-abi`: the
