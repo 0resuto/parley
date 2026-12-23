@@ -126,4 +126,101 @@ void main() {
       expect(decodeForms('{}'), isEmpty);
     });
   });
+
+  group('Unit value behavior', () {
+    test('toString reports the derived status', () {
+      expect(
+        _unit(phase: CardPhase.learning).toString(),
+        'Unit(id: 1, text: Cow, status: UnitStatus.learning)',
+      );
+    });
+
+    test('copyWith replaces only the provided fields', () {
+      final DateTime due = DateTime.utc(2026, 1, 1, 12);
+      final Unit unit = Unit(
+        id: 1,
+        text: 'Cow',
+        textKey: 'cow',
+        forms: const ['cows', 'cow'],
+        description: 'an animal',
+        knownManual: false,
+        phase: CardPhase.learning,
+        due: due,
+        stability: 1.5,
+        fsrsJson: '{}',
+        createdAt: due,
+        lastReview: null,
+      );
+
+      final Unit same = unit.copyWith();
+      expect(identical(unit, same), isFalse);
+      expect(same, unit);
+      expect(same.hashCode, unit.hashCode);
+
+      final DateTime later = DateTime.utc(2026, 1, 5, 12);
+      final Unit changed = unit.copyWith(
+        id: 2,
+        text: 'Dog',
+        textKey: 'dog',
+        forms: const ['dogs'],
+        description: 'a pet',
+        knownManual: true,
+        phase: CardPhase.review,
+        due: later,
+        stability: 30,
+        fsrsJson: '{"stability":30}',
+        createdAt: later,
+        lastReview: later,
+      );
+      expect(changed.id, 2);
+      expect(changed.text, 'Dog');
+      expect(changed.textKey, 'dog');
+      expect(changed.forms, ['dogs']);
+      expect(changed.description, 'a pet');
+      expect(changed.knownManual, isTrue);
+      expect(changed.phase, CardPhase.review);
+      expect(changed.due, later);
+      expect(changed.stability, 30);
+      expect(changed.fsrsJson, '{"stability":30}');
+      expect(changed.createdAt, later);
+      expect(changed.lastReview, later);
+      expect(changed, isNot(unit));
+    });
+
+    test('equality compares every field and the forms list', () {
+      final Unit unit = _unit(
+        phase: CardPhase.review,
+        stability: 5,
+      ).copyWith(forms: const ['cows', 'cow']);
+
+      expect(unit == unit, isTrue);
+      expect(
+        unit ==
+            _unit(
+              phase: CardPhase.review,
+              stability: 5,
+            ).copyWith(forms: const ['cows', 'cow']),
+        isTrue,
+      );
+      expect(unit == Object(), isFalse);
+      expect(unit == unit.copyWith(id: 2), isFalse);
+      expect(unit == unit.copyWith(text: 'Dog'), isFalse);
+      expect(unit == unit.copyWith(textKey: 'dog'), isFalse);
+      expect(unit == unit.copyWith(forms: const ['cows']), isFalse);
+      expect(unit == unit.copyWith(forms: const ['cows', 'cowx']), isFalse);
+      expect(unit == unit.copyWith(knownManual: true), isFalse);
+      expect(unit == unit.copyWith(phase: CardPhase.isNew), isFalse);
+      expect(unit == unit.copyWith(due: DateTime.utc(2026, 1, 2, 12)), isFalse);
+      expect(unit == unit.copyWith(stability: 10), isFalse);
+      expect(unit == unit.copyWith(fsrsJson: '{"x":1}'), isFalse);
+      expect(
+        unit == unit.copyWith(createdAt: DateTime.utc(2026, 1, 2, 12)),
+        isFalse,
+      );
+      expect(
+        unit == unit.copyWith(lastReview: DateTime.utc(2026, 1, 2, 12)),
+        isFalse,
+      );
+    });
+  });
 }
