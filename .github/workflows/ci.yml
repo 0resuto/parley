@@ -40,7 +40,10 @@ jobs:
         run: flutter analyze --fatal-infos
 
       - name: Test
-        run: flutter test
+        run: flutter test --coverage
+
+      - name: Check coverage
+        run: python3 tool/check_coverage.py
 
       - name: Build debug APK
         # `flutter build apk --release` needs android/key.properties and the
