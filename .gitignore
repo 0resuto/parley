@@ -59,7 +59,7 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Keystore material: never commit signing keys (A-62).
+# Keystore material: never commit signing keys.
 *.jks
 *.keystore
 key.properties
