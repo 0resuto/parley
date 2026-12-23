@@ -172,4 +172,66 @@ void main() {
     await keyStore.deleteApiKey();
     expect(await keyStore.readApiKey(), isNull);
   });
+
+  group('MemorySettingsRepository', () {
+    test('mutates values in memory and normalizes them', () async {
+      final MemorySecureKeyStore keys = MemorySecureKeyStore();
+      final MemorySettingsRepository memory = MemorySettingsRepository(keys);
+
+      expect(
+        memory.baseUrl,
+        SharedPreferencesSettingsRepository.defaultBaseUrl,
+      );
+      expect(memory.model, SharedPreferencesSettingsRepository.defaultModel);
+      expect(
+        memory.newWordPercent,
+        SharedPreferencesSettingsRepository.defaultNewWordPercent,
+      );
+      expect(
+        memory.autoPlay,
+        SharedPreferencesSettingsRepository.defaultAutoPlay,
+      );
+      expect(
+        memory.speechSpeed,
+        SharedPreferencesSettingsRepository.defaultSpeechSpeed,
+      );
+      expect(
+        memory.contextTranslation,
+        SharedPreferencesSettingsRepository.defaultContextTranslation,
+      );
+      expect(
+        memory.meaningLanguage,
+        SharedPreferencesSettingsRepository.defaultMeaningLanguage,
+      );
+      expect(await memory.isLlmConfigured(), isFalse);
+
+      await memory.setBaseUrl('  https://example.com/v1  ');
+      expect(memory.baseUrl, 'https://example.com/v1');
+
+      await memory.setModel('  my-model  ');
+      expect(memory.model, 'my-model');
+
+      await memory.setNewWordPercent(7);
+      expect(memory.newWordPercent, 5);
+
+      await memory.setAutoPlay(true);
+      expect(memory.autoPlay, isTrue);
+
+      await memory.setSpeechSpeed(2.0);
+      expect(memory.speechSpeed, 1.5);
+
+      await memory.setContextTranslation(false);
+      expect(memory.contextTranslation, isFalse);
+
+      await memory.setMeaningLanguage(' DE ');
+      expect(memory.meaningLanguage, 'de');
+
+      expect(await memory.isLlmConfigured(), isFalse);
+      await keys.writeApiKey('secret');
+      expect(await memory.isLlmConfigured(), isTrue);
+
+      await keys.writeApiKey('   ');
+      expect(await memory.isLlmConfigured(), isFalse);
+    });
+  });
 }
