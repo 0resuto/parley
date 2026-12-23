@@ -175,7 +175,7 @@ class DioLlmClient implements LlmClient {
     for (int attempt = 0; ; attempt++) {
       try {
         final Response<dynamic> response = await _dio
-            .post(
+            .post<dynamic>(
               url,
               data: body,
               options: Options(

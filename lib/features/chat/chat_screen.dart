@@ -657,7 +657,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     _inputFocus.unfocus();
     Navigator.of(
       context,
-    ).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
+    ).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
   }
 
   Future<void> _openDemoChat() async {
@@ -1341,7 +1341,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   void _viewRules() {
     _inputFocus.unfocus();
     Navigator.of(context).push(
-      MaterialPageRoute(
+      MaterialPageRoute<void>(
         builder: (_) => const DocumentScreen(kind: DocumentKind.rules),
       ),
     );

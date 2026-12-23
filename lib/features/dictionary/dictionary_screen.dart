@@ -62,14 +62,16 @@ class _DictionaryScreenState extends ConsumerState<DictionaryScreen> {
   }
 
   void _openAdd() {
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => const DictionaryEditScreen()));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const DictionaryEditScreen()),
+    );
   }
 
   void _openEdit(int unitId) {
     Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => DictionaryEditScreen(unitId: unitId)),
+      MaterialPageRoute<void>(
+        builder: (_) => DictionaryEditScreen(unitId: unitId),
+      ),
     );
   }
 

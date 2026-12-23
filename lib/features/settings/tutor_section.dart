@@ -26,7 +26,7 @@ class _TutorSectionState extends ConsumerState<TutorSection> {
   void _openDocument(DocumentKind kind) {
     Navigator.of(
       context,
-    ).push(MaterialPageRoute(builder: (_) => DocumentScreen(kind: kind)));
+    ).push(MaterialPageRoute<void>(builder: (_) => DocumentScreen(kind: kind)));
   }
 
   @override
