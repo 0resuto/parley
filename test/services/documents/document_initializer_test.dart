@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:parley/services/documents/document_initializer.dart';
 import 'package:parley/services/documents/document_store.dart';
@@ -17,6 +18,19 @@ class FakeTemplates implements TemplateLoader {
   Future<String> load(DocumentKind kind) async {
     loads++;
     return texts[kind] ?? '';
+  }
+}
+
+class _FakeAssetBundle extends AssetBundle {
+  final List<String> loaded = [];
+
+  @override
+  Future<ByteData> load(String key) => throw UnimplementedError();
+
+  @override
+  Future<String> loadString(String key, {bool cache = true}) async {
+    loaded.add(key);
+    return 'template $key';
   }
 }
 
@@ -68,6 +82,40 @@ void main() {
       expect(await store.read(DocumentKind.notes), '# notes template');
       expect(await store.versions(DocumentKind.rules), isEmpty);
       expect(await store.versions(DocumentKind.notes), isEmpty);
+    });
+
+    test('empty templates are skipped', () async {
+      final store = MemoryDocumentStore(clock: FakeClock(initial));
+      final loader = FakeTemplates(<DocumentKind, String>{
+        DocumentKind.rules: '',
+        DocumentKind.notes: '# notes template',
+      });
+
+      await ensureDefaultDocuments(store: store, templates: loader);
+
+      expect(await store.read(DocumentKind.rules), isEmpty);
+      expect(await store.read(DocumentKind.notes), '# notes template');
+      expect(loader.loads, 2);
+    });
+  });
+
+  group('AssetTemplateLoader', () {
+    test('loads each template from assets/templates', () async {
+      final _FakeAssetBundle bundle = _FakeAssetBundle();
+      final AssetTemplateLoader loader = AssetTemplateLoader(bundle: bundle);
+
+      expect(
+        await loader.load(DocumentKind.rules),
+        'template assets/templates/rules.md',
+      );
+      expect(
+        await loader.load(DocumentKind.notes),
+        'template assets/templates/notes.md',
+      );
+      expect(bundle.loaded, <String>[
+        'assets/templates/rules.md',
+        'assets/templates/notes.md',
+      ]);
     });
   });
 

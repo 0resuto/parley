@@ -1,9 +1,14 @@
+import 'dart:async';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:parley/core/failures.dart';
 import 'package:parley/services/connectivity/connectivity_service.dart';
 
 import '../../helpers/fake_connectivity_service.dart';
+
+class _MockConnectivity extends Mock implements Connectivity {}
 
 void main() {
   group('FakeConnectivityService', () {
@@ -72,6 +77,85 @@ void main() {
           ConnectivityResult.wifi,
         ]),
         isTrue,
+      );
+      expect(
+        ConnectivityPlusService.resultsAreOnline([
+          ConnectivityResult.none,
+          ConnectivityResult.none,
+        ]),
+        isFalse,
+      );
+      expect(
+        ConnectivityPlusService.resultsAreOnline([
+          ConnectivityResult.wifi,
+          ConnectivityResult.mobile,
+        ]),
+        isTrue,
+      );
+    });
+  });
+
+  group('ConnectivityPlusService', () {
+    late _MockConnectivity connectivity;
+    late ConnectivityPlusService service;
+    late StreamController<List<ConnectivityResult>> events;
+
+    setUp(() {
+      connectivity = _MockConnectivity();
+      events = StreamController<List<ConnectivityResult>>.broadcast();
+      when(
+        () => connectivity.onConnectivityChanged,
+      ).thenAnswer((_) => events.stream);
+      service = ConnectivityPlusService(connectivity: connectivity);
+    });
+
+    tearDown(() async {
+      await events.close();
+    });
+
+    test('isOnline maps the current connectivity result', () async {
+      when(
+        () => connectivity.checkConnectivity(),
+      ).thenAnswer((_) async => <ConnectivityResult>[ConnectivityResult.wifi]);
+      expect(await service.isOnline(), isTrue);
+
+      when(
+        () => connectivity.checkConnectivity(),
+      ).thenAnswer((_) async => <ConnectivityResult>[ConnectivityResult.none]);
+      expect(await service.isOnline(), isFalse);
+    });
+
+    test('onlineStream maps and deduplicates connectivity changes', () async {
+      final List<bool> states = [];
+      final StreamSubscription<bool> subscription = service.onlineStream.listen(
+        states.add,
+      );
+
+      events.add(<ConnectivityResult>[ConnectivityResult.wifi]);
+      events.add(<ConnectivityResult>[
+        ConnectivityResult.wifi,
+        ConnectivityResult.mobile,
+      ]);
+      events.add(<ConnectivityResult>[ConnectivityResult.none]);
+      events.add(<ConnectivityResult>[ConnectivityResult.none]);
+      await pumpEventQueue();
+      await subscription.cancel();
+
+      expect(states, <bool>[true, false]);
+    });
+
+    test('requireOnline passes online and throws when offline', () async {
+      when(
+        () => connectivity.checkConnectivity(),
+      ).thenAnswer((_) async => <ConnectivityResult>[ConnectivityResult.wifi]);
+      await service.requireOnline();
+
+      when(
+        () => connectivity.checkConnectivity(),
+      ).thenAnswer((_) async => <ConnectivityResult>[ConnectivityResult.none]);
+      await expectLater(
+        service.requireOnline(),
+        throwsA(isA<OfflineFailure>()),
       );
     });
   });
