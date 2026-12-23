@@ -221,7 +221,8 @@ void main() {
     expect(body['model'], 'test-model');
     expect(body['stream'], isFalse);
     expect(body['temperature'], 0.2);
-    final List<dynamic> sent = body['messages'] as List<dynamic>;
+    final List<Map<String, dynamic>> sent = (body['messages'] as List<dynamic>)
+        .cast<Map<String, dynamic>>();
     expect(sent, hasLength(2));
     expect(sent[0]['role'], 'system');
     expect(sent[0]['content'], 'sys');
@@ -373,7 +374,7 @@ void main() {
 
   test('unparseable body throws InvalidResponse without retry', () async {
     setUpClient([
-      Canned(200, jsonEncode({'choices': []})),
+      Canned(200, jsonEncode({'choices': <Object?>[]})),
     ]);
 
     await expectLater(

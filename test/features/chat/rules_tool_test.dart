@@ -7,18 +7,24 @@ void main() {
   group('rules_tool 6.8', () {
     test('tool definition matches SPEC 6.4 verbatim', () {
       expect(updateRulesTool['type'], 'function');
-      final Map func = updateRulesTool['function'] as Map;
+      final Map<String, dynamic> func =
+          updateRulesTool['function'] as Map<String, dynamic>;
       expect(func['name'], 'update_rules');
       expect(
         func['description'],
         'Replace the tutor rules document. Call ONLY when the user clearly and directly asks to change the rules. Provide the COMPLETE new rules document in Markdown, keeping everything the user did not ask to change. Maximum 6000 characters.',
       );
-      final Map params = func['parameters'] as Map;
+      final Map<String, dynamic> params =
+          func['parameters'] as Map<String, dynamic>;
       expect(params['type'], 'object');
-      final Map props = params['properties'] as Map;
-      expect((props['content'] as Map)['description'], 'complete new rules.md');
+      final Map<String, dynamic> props =
+          params['properties'] as Map<String, dynamic>;
       expect(
-        (props['summary'] as Map)['description'],
+        (props['content'] as Map<String, dynamic>)['description'],
+        'complete new rules.md',
+      );
+      expect(
+        (props['summary'] as Map<String, dynamic>)['description'],
         'one short sentence describing the change',
       );
       expect(params['required'], ['content', 'summary']);

@@ -504,7 +504,7 @@ void main() {
     ) async {
       keys.apiKey = 'secret-123';
       final ModelCatalog catalog = scriptedCatalog([
-        _Canned(200, jsonEncode({'data': []})),
+        _Canned(200, jsonEncode({'data': <Object?>[]})),
       ]);
       await pumpSettings(tester, catalog: catalog);
 

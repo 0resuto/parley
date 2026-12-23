@@ -487,7 +487,7 @@ void main() {
     });
 
     test('connectivity service type is accepted', () {
-      ConnectivityService service = FakeConnectivityService();
+      final ConnectivityService service = FakeConnectivityService();
       expect(service, isA<ConnectivityService>());
     });
   });

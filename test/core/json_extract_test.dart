@@ -279,7 +279,9 @@ void main() {
     });
 
     test('empty ratings list is allowed', () {
-      final WordJudgeResult result = validateWordJudgeJson({'ratings': []});
+      final WordJudgeResult result = validateWordJudgeJson({
+        'ratings': <Object?>[],
+      });
       expect(result.ratings, isEmpty);
     });
 

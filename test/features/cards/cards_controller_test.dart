@@ -124,12 +124,12 @@ void main() {
       CardsState state = await refresh();
       expect(state.revealed, isFalse);
 
-      container.read(cardsControllerProvider.notifier).reveal();
+      await container.read(cardsControllerProvider.notifier).reveal();
       state = container.read(cardsControllerProvider);
       expect(state.revealed, isTrue);
       expect(state.current?.text, 'cow');
 
-      container.read(cardsControllerProvider.notifier).reveal();
+      await container.read(cardsControllerProvider.notifier).reveal();
       state = container.read(cardsControllerProvider);
       expect(state.revealed, isTrue);
     });
@@ -138,7 +138,7 @@ void main() {
       final CardsState before = await refresh();
       expect(before.isEmpty, isTrue);
 
-      container.read(cardsControllerProvider.notifier).reveal();
+      await container.read(cardsControllerProvider.notifier).reveal();
 
       final CardsState after = container.read(cardsControllerProvider);
       expect(after.revealed, isFalse);

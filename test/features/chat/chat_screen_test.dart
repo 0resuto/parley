@@ -790,11 +790,11 @@ void main() {
       WidgetTester tester,
     ) async {
       int calls = 0;
+      final StreamController<LlmEvent> errorStream =
+          StreamController<LlmEvent>();
       llm.streamHandler = (_) {
         calls++;
         if (calls == 1) {
-          final StreamController<LlmEvent> errorStream =
-              StreamController<LlmEvent>();
           Future(() {
             errorStream.add(const TextDelta('partial '));
             errorStream.addError(const ServerFailure());
@@ -824,6 +824,7 @@ void main() {
       expect(find.text('recovered'), findsOneWidget);
       expect(find.text(const ServerFailure().userMessage), findsNothing);
       expect(calls, 2);
+      unawaited(errorStream.close());
     });
 
     testWidgets('offline send keeps typed text and shows message', (
@@ -1033,7 +1034,10 @@ void main() {
 
       await tester.tap(find.byKey(const Key('chatMessageCopy')));
       await tester.pumpAndSettle();
-      expect(clipboard.single.arguments['text'], 'original message');
+      expect(
+        (clipboard.single.arguments as Map<String, dynamic>)['text'],
+        'original message',
+      );
       expect(find.text('Copied to clipboard.'), findsOneWidget);
 
       await tester.tap(find.byKey(Key('chatMessageEdit_${userMessage.id}')));

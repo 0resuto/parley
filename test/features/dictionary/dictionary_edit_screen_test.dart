@@ -78,7 +78,7 @@ void main() {
                   return ElevatedButton(
                     onPressed: () {
                       Navigator.of(context).push(
-                        MaterialPageRoute(
+                        MaterialPageRoute<void>(
                           builder: (_) => DictionaryEditScreen(unitId: unitId),
                         ),
                       );

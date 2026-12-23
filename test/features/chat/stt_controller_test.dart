@@ -25,6 +25,8 @@ class FakeStopTts implements TtsService {
 
   @override
   Stream<bool> get isSpeaking => _speaking.stream;
+
+  Future<void> dispose() => _speaking.close();
 }
 
 void main() {
@@ -50,6 +52,7 @@ void main() {
 
   tearDown(() async {
     container.dispose();
+    await tts.dispose();
     await stt.dispose();
   });
 

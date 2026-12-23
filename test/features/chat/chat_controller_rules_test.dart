@@ -170,7 +170,10 @@ void main() {
         calls++;
         if (calls == 1) {
           expect(tools, isNotNull);
-          expect(tools!.single['function']['name'], 'update_rules');
+          expect(
+            (tools!.single['function'] as Map<String, dynamic>)['name'],
+            'update_rules',
+          );
           return Stream.fromIterable([
             ToolCallRequest(
               id: 'call-1',
@@ -358,7 +361,10 @@ void main() {
       await notifier(id).refresh();
       llm.handler = (messages, tools) {
         expect(tools, isNotNull);
-        expect(tools!.single['function']['name'], 'update_rules');
+        expect(
+          (tools!.single['function'] as Map<String, dynamic>)['name'],
+          'update_rules',
+        );
         return Stream.fromIterable([
           const TextDelta('plain reply'),
           const StreamDone(),

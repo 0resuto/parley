@@ -290,7 +290,7 @@ void main() {
     });
 
     test('parser helper covers the shape rules', () {
-      expect(parseModelIds({'data': []}), isEmpty);
+      expect(parseModelIds({'data': <Object?>[]}), isEmpty);
       expect(
         parseModelIds({
           'data': [

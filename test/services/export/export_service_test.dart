@@ -118,9 +118,11 @@ void main() {
       expect(cow['fsrs'], isA<String>());
       final List<dynamic> exportedReviews = doc['reviews'] as List;
       expect(exportedReviews, hasLength(3));
-      expect(exportedReviews.first['unit_text'], 'Cow');
-      expect(exportedReviews.first['rating'], 3);
-      expect(exportedReviews.first['source'], 'card');
+      final Map<String, dynamic> firstReview =
+          exportedReviews.first as Map<String, dynamic>;
+      expect(firstReview['unit_text'], 'Cow');
+      expect(firstReview['rating'], 3);
+      expect(firstReview['source'], 'card');
     });
 
     test('file name uses the clock date', () {
@@ -233,7 +235,8 @@ void main() {
       final Map<String, dynamic> doc =
           jsonDecode(await service.exportJson()) as Map<String, dynamic>;
       doc['version'] = 1;
-      (doc['units'] as List).first['translation_ru'] = 'корова';
+      ((doc['units'] as List).first as Map<String, dynamic>)['translation_ru'] =
+          'корова';
 
       final ImportSummary summary = await service.importJson(jsonEncode(doc));
 

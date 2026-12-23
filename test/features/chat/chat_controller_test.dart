@@ -245,8 +245,8 @@ void main() {
     test('mid-stream error discards partial and retry succeeds', () async {
       final int id = await makeConversation();
       await notifier(id).refresh();
+      final StreamController<LlmEvent> events = StreamController<LlmEvent>();
       llm.streamHandler = (_) {
-        final StreamController<LlmEvent> events = StreamController<LlmEvent>();
         Future(() {
           events.add(const TextDelta('partial '));
           events.addError(const ServerFailure());
@@ -283,6 +283,7 @@ void main() {
           .where((m) => m.role == LlmRole.user)
           .length;
       expect(userCount, 1);
+      await events.close();
     });
 
     test('offline send keeps typed text and saves nothing', () async {
