@@ -29,4 +29,11 @@ void main() {
       expect(model.files, isNotEmpty);
     }
   });
+
+  test('formatModelBytes covers GB, MB, kB and byte sizes', () {
+    expect(formatModelBytes(2 * 1024 * 1024 * 1024), '2.0 GB');
+    expect(formatModelBytes(1536 * 1024), '2 MB');
+    expect(formatModelBytes(1536), '2 kB');
+    expect(formatModelBytes(512), '512 B');
+  });
 }

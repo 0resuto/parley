@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:parley/services/stt/stt_engine.dart';
@@ -34,5 +35,32 @@ void main() {
     expect(config.whisper.task, 'transcribe');
     expect(config.tokens, endsWith('tiny.en-tokens.txt'));
     expect(config.moonshine.encoder, isEmpty);
+  });
+
+  test('DefaultSttRecognizerFactory creates a Sherpa recognizer', () async {
+    final Directory directory = Directory('/models/whisper');
+
+    final SttRecognizer recognizer = await DefaultSttRecognizerFactory().create(
+      SttEngineKind.whisper,
+      directory,
+    );
+
+    expect(recognizer, isA<SherpaSttRecognizer>());
+    final SherpaSttRecognizer sherpa = recognizer as SherpaSttRecognizer;
+    expect(sherpa.engine, SttEngineKind.whisper);
+    expect(sherpa.modelDirectory.path, directory.path);
+    await recognizer.dispose();
+  });
+
+  test('SherpaSttRecognizer refuses to transcribe before initialize', () async {
+    final SherpaSttRecognizer recognizer = SherpaSttRecognizer(
+      SttEngineKind.moonshine,
+      Directory('/models/moonshine'),
+    );
+
+    await expectLater(recognizer.transcribe(Float32List(0)), throwsStateError);
+
+    await recognizer.dispose();
+    await recognizer.dispose();
   });
 }
