@@ -61,9 +61,12 @@ def is_generated(path: str) -> bool:
 
 def check_coverage(lcov_path: Path, threshold: float) -> int:
     try:
-        text = lcov_path.read_text(encoding="utf-8")
+        text = lcov_path.read_text(encoding="utf-8-sig")
     except FileNotFoundError:
         print(f"error: coverage file not found: {lcov_path}", file=sys.stderr)
+        return 1
+    except UnicodeDecodeError as error:
+        print(f"error: cannot decode {lcov_path} as UTF-8: {error}", file=sys.stderr)
         return 1
     except OSError as error:
         print(f"error: cannot read {lcov_path}: {error}", file=sys.stderr)
