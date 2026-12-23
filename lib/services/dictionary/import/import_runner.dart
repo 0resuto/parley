@@ -62,27 +62,29 @@ class IsolateImportRunner implements DictionaryImportRunner {
       // Cancelled (or superseded) while starting: no isolate was spawned.
       return completer.future;
     }
-    Isolate.spawn(
-          _importIsolateMain,
-          <Object?>[port.sendPort, request],
-          onExit: port.sendPort,
-          errorsAreFatal: true,
-        )
-        .then((Isolate isolate) {
-          if (_pending != completer) {
-            // The job was cancelled (or finished) while the isolate was
-            // starting, or a newer job took over; do not leak it.
-            isolate.kill(priority: Isolate.immediate);
-            return;
-          }
-          _isolate = isolate;
-        })
-        .catchError((Object _) {
-          if (_pending != completer) {
-            return;
-          }
-          _complete(const ImportOutcome.failure('Import failed.'));
-        });
+    unawaited(
+      Isolate.spawn(
+            _importIsolateMain,
+            <Object?>[port.sendPort, request],
+            onExit: port.sendPort,
+            errorsAreFatal: true,
+          )
+          .then((Isolate isolate) {
+            if (_pending != completer) {
+              // The job was cancelled (or finished) while the isolate was
+              // starting, or a newer job took over; do not leak it.
+              isolate.kill(priority: Isolate.immediate);
+              return;
+            }
+            _isolate = isolate;
+          })
+          .catchError((Object _) {
+            if (_pending != completer) {
+              return;
+            }
+            _complete(const ImportOutcome.failure('Import failed.'));
+          }),
+    );
     return completer.future;
   }
 

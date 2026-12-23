@@ -202,7 +202,7 @@ Future<List<String>> _extractZip(
       final String out = p.join(target.path, name);
       final OutputFileStream output = OutputFileStream(out);
       file.writeContent(output);
-      output.close();
+      await output.close();
       paths.add(out);
       extracted += file.size;
       onProgress?.call(
@@ -213,7 +213,7 @@ Future<List<String>> _extractZip(
       );
     }
   } finally {
-    input.close();
+    await input.close();
   }
   return paths;
 }
@@ -227,7 +227,7 @@ Future<ImportOutcome> _importStarDict(
   final File ifo = File(ifoPath);
   final String base = p.basenameWithoutExtension(ifo.path);
   final File? idx = _pick(effective, base, '.idx');
-  File? dictZip = _pick(effective, base, '.dict.dz');
+  final File? dictZip = _pick(effective, base, '.dict.dz');
   final File? dict = dictZip != null ? null : _pick(effective, base, '.dict');
   final File? syn = _pick(effective, base, '.syn');
   if (idx == null) {
