@@ -6,10 +6,10 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:parley/features/settings/settings_providers.dart';
 import 'package:parley/services/settings/settings_repository.dart';
 
-/// Language used for all speech (SPEC 5.8).
+/// Language used for all speech.
 const String ttsLanguage = 'en-US';
 
-/// Removes `[[` `]]` markers, keeping the inner word (SPEC 5.8).
+/// Removes `[[` `]]` markers, keeping the inner word.
 ///
 /// `'Say [[heifer]] please'` becomes `'Say heifer please'`.
 String cleanTtsText(String text) {
@@ -18,7 +18,7 @@ String cleanTtsText(String text) {
 
 /// Maps the app speech-speed setting (0.5-1.5) to the engine rate.
 ///
-/// SPEC 5.8: engine rate = 0.5 x speed setting.
+/// Engine rate = 0.5 x speed setting.
 double ttsEngineRate(double speechSpeed) {
   final double speed = speechSpeed.isNaN
       ? SharedPreferencesSettingsRepository.defaultSpeechSpeed
@@ -26,7 +26,7 @@ double ttsEngineRate(double speechSpeed) {
   return speed * 0.5;
 }
 
-/// Text-to-speech (SPEC 5.8, PLAN 8.1).
+/// Text-to-speech.
 abstract class TtsService {
   /// Speaks [text] aloud, stopping any current playback first.
   Future<void> speak(String text);
@@ -138,7 +138,7 @@ class FlutterTtsEngine implements TtsEngine {
   }
 }
 
-/// [TtsService] backed by `flutter_tts` (SPEC 5.8, PLAN 8.1).
+/// [TtsService] backed by `flutter_tts`.
 ///
 /// Language is always `en-US`; the engine rate follows the speech-speed
 /// setting; `[[` `]]` markers are stripped before speaking. Starting a new

@@ -13,7 +13,7 @@ const String emptyWordError = 'Enter a word';
 /// Shown when another unit already uses the word.
 const String duplicateWordError = 'This word is already in the dictionary.';
 
-/// Add / edit / detail screen for one dictionary unit (SPEC 5.1).
+/// Add / edit / detail screen for one dictionary unit.
 ///
 /// Add mode ([unitId] null) edits the word only (meanings resolve live).
 /// Edit mode also shows dates, the description when present,

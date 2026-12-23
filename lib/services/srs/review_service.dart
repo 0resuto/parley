@@ -4,7 +4,7 @@ import 'package:parley/data/models/unit.dart';
 import 'package:parley/data/repositories/unit_repository.dart';
 import 'package:parley/services/srs/srs_service.dart';
 
-/// Where a review came from (SPEC 4.1 `reviews.source` column).
+/// Where a review came from (`reviews.source` column).
 enum ReviewSource {
   /// User rated a flashcard.
   card('card'),
@@ -44,7 +44,7 @@ class ReviewResult {
   final int reviewId;
 }
 
-/// Applies FSRS reviews and records them (PLAN 2.3).
+/// Applies FSRS reviews and records them.
 ///
 /// Time comes from [Clock] unless [rate] gets an explicit `at`, so tests
 /// stay deterministic. Rating a missing or Known unit is ignored (returns
@@ -100,7 +100,7 @@ class ReviewService {
     final SrsCard current = SrsCard.fromJson(unit.fsrsJson);
     final SrsCard next = _srs.review(current, rating, now);
     // The FSRS update and its review row go together: if the insert
-    // fails, the unit must keep its previous state (A-23).
+    // fails, the unit must keep its previous state.
     return _db.transaction(() async {
       final Unit updated = await _units.update(
         unit.copyWith(

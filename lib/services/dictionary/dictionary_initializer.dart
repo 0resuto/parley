@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-/// Asset path of the bundled dictionary (SPEC 5.11).
+/// Asset path of the bundled dictionary.
 ///
 /// The SQLite database is stored gzipped and unpacked into `en_ru.sqlite3`
 /// when copied into app documents.
@@ -13,7 +13,7 @@ const String dictionaryAssetPath = 'assets/dictionary/en_ru.sqlite3.gz';
 /// Version of the bundled dictionary asset.
 ///
 /// Bump this whenever `assets/dictionary/en_ru.sqlite3.gz` is rebuilt so
-/// installed apps replace their stale copy (SPEC 5.11).
+/// installed apps replace their stale copy.
 const int dictionaryAssetVersion = 3;
 
 /// Number of entries in the bundled dictionary (shown in Settings).
@@ -40,9 +40,9 @@ class RootBundleDictionaryLoader implements DictionaryAssetLoader {
 /// The bundled asset is gzipped; it is unpacked into `en_ru.sqlite3` while
 /// copying. The copy is refreshed when the shipped [dictionaryAssetVersion]
 /// changes (or when no version marker exists yet); within one version an
-/// existing non-empty copy is never overwritten (SPEC 5.11). Throws a
-/// [FormatException] when the bundled bytes are not valid gzip, leaving any
-/// existing copy untouched.
+/// existing non-empty copy is never overwritten. Throws a [FormatException]
+/// when the bundled bytes are not valid gzip, leaving any existing copy
+/// untouched.
 Future<File> ensureDictionaryFile({
   required DictionaryAssetLoader loader,
   Directory? documentsDir,

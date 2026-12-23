@@ -8,7 +8,7 @@ import 'package:parley/data/models/chat.dart';
 import 'package:parley/features/dictionary/dictionary_providers.dart';
 import 'package:parley/services/llm/llm_client.dart';
 
-/// Chat storage (PLAN 6.1, SPEC 4.1, 5.3).
+/// Chat storage.
 ///
 /// Time comes from [Clock]. New conversations start titled `New chat`;
 /// the first non-blank user message retitles the conversation to its
@@ -119,7 +119,7 @@ class ChatRepository {
           }
         }
         if (nonBlank == 1) {
-          // (A-56) cut on runes so the title never splits a surrogate pair.
+          // Cut on runes so the title never splits a surrogate pair.
           final Runes runes = trimmed.runes;
           nextTitle = runes.length <= conversationTitleLength
               ? trimmed
@@ -179,7 +179,7 @@ class ChatRepository {
     return query.watch().map((rows) => rows.map(_toMessage).toList());
   }
 
-  /// LLM history per SPEC 5.3: last 30 user/assistant messages in order,
+  /// LLM history: last 30 user/assistant messages in order,
   /// dropping the oldest until the total is at most 12000 chars.
   ///
   /// The newest message is always kept; when it alone exceeds the limit it
@@ -201,7 +201,7 @@ class ChatRepository {
     ];
   }
 
-  /// Counts unprocessed user messages (SPEC 5.6).
+  /// Counts unprocessed user messages.
   ///
   /// `event` and `assistant` messages are never counted. When
   /// [conversationId] is null the count is global, otherwise per
@@ -232,7 +232,7 @@ class ChatRepository {
 
   /// Replaces a message's content (used to mark a rules event reverted) and
   /// bumps the owning conversation's `updated_at`, so the chat rises in the
-  /// conversation list (A-57).
+  /// conversation list.
   Future<void> updateMessageContent(int id, String content) async {
     final List<db.Message> rows = await (_db.select(
       _db.messages,
@@ -248,7 +248,7 @@ class ChatRepository {
       await (_db.update(
         _db.conversations,
       )..where((t) => t.id.equals(rows.first.conversationId))).write(
-        // (A-57) Undo must touch the conversation like addMessage does.
+        // Undo must touch the conversation like addMessage does.
         db.ConversationsCompanion(updatedAt: Value(now)),
       );
     });
@@ -348,7 +348,7 @@ class ChatRepository {
   }
 }
 
-/// Applies the SPEC 5.3 history window to [usable] messages (oldest first):
+/// Applies the history window to [usable] messages (oldest first):
 /// keeps at most [chatHistoryMaxMessages] of them and drops the oldest until
 /// the total fits [chatHistoryMaxChars].
 ///

@@ -7,7 +7,7 @@ import 'package:parley/core/clock.dart';
 import 'package:parley/core/constants.dart';
 import 'package:parley/services/documents/document_store.dart';
 
-/// File-backed documents in `<app docs>/parley/` (SPEC 4.4).
+/// File-backed documents in `<app docs>/parley/`.
 ///
 /// Layout: `rules.md`, `notes.md`, `history/rules_<ts>.md`,
 /// `history/notes_<ts>.md`. Timestamps come from [Clock], never
@@ -20,7 +20,7 @@ class FileDocumentStore implements DocumentStore {
   final Directory _baseDir;
   final Clock _clock;
 
-  // (T-09) Serializes writes: concurrent callers must not race on the shared
+  // Serializes writes: concurrent callers must not race on the shared
   // `<name>.md.tmp` path. A failed write does not stall the queue.
   Future<void> _writeQueue = Future<void>.value();
 
@@ -61,7 +61,7 @@ class FileDocumentStore implements DocumentStore {
   /// Writes [text] to [file] through a temp file and a rename.
   ///
   /// A crash mid-write leaves either the previous content or the new one,
-  /// never a truncated file (A-25).
+  /// never a truncated file.
   Future<void> _writeAtomic(File file, String text) async {
     final File temp = File('${file.path}.tmp');
     await temp.writeAsString(text, flush: true);
@@ -184,7 +184,7 @@ class FileDocumentStore implements DocumentStore {
   }
 }
 
-/// Creates a file store in `<app documents>/parley/` (SPEC 4.4).
+/// Creates a file store in `<app documents>/parley/`.
 Future<FileDocumentStore> createFileDocumentStore(Clock clock) async {
   final Directory docs = await getApplicationDocumentsDirectory();
   return FileDocumentStore(

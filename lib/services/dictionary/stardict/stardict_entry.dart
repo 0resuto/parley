@@ -7,7 +7,7 @@ const String _lengthPrefixedTypes = 'WP';
 /// Types whose text carries markup that must be stripped for display.
 const String _markupTypes = 'gxwh';
 
-/// One parsed StarDict entry (SPEC 5.12).
+/// One parsed StarDict entry.
 class StarDictEntryContent {
   const StarDictEntryContent({
     required this.text,
@@ -27,7 +27,7 @@ class StarDictEntryContent {
 
 /// Extracts the display content from one StarDict entry.
 ///
-/// [sametypesequence] lists the field types in storage order (SPEC 5.12);
+/// [sametypesequence] lists the field types in storage order;
 /// when it is null every field is prefixed with its type byte. Returns null
 /// when the entry has no text field.
 StarDictEntryContent? parseStarDictEntry(
@@ -119,7 +119,7 @@ String _xdxfText(String raw) {
     return parts.join('; ');
   }
   // The document itself is the last resort; its `<k>` headword is not a
-  // meaning (A-44).
+  // meaning.
   return _clean(_withoutHeadword(raw), markup: true);
 }
 
@@ -176,7 +176,7 @@ int _readField(
     return end;
   }
   // Every other type — known text types and unknown ones alike — is a
-  // null-terminated string (A-47); only `W` and `P` are length-prefixed.
+  // null-terminated string; only `W` and `P` are length-prefixed.
   if (terminate) {
     final int zero = data.indexOf(0, position);
     final int end = zero < 0 ? data.length : zero;

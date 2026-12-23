@@ -40,7 +40,7 @@ List<String> parseModelIds(Object? data) {
 ///
 /// Only the base URL and the API key are required: the model itself is
 /// what the user is picking, so an empty model is fine. Failures follow
-/// SPEC 5.9 like [DioLlmClient.complete]: 401/403 become [AuthFailure]
+/// Like [DioLlmClient.complete]: 401/403 become [AuthFailure]
 /// without retry, network errors / 429 / 5xx are retried up to 2 times
 /// (waits 1 s then 3 s, injectable so tests are instant). Failures never
 /// contain the API key.
@@ -76,7 +76,7 @@ class ModelCatalog {
             headers: headers,
             // Plain keeps Dio's JSON transformer out of the way: a broken
             // 200 body must become InvalidResponseFailure, not a
-            // DioException that looks like a network error (A-18).
+            // DioException that looks like a network error.
             responseType: ResponseType.plain,
           ),
         );

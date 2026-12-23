@@ -18,7 +18,7 @@ typedef ShareFilesCallback = Future<void> Function(List<XFile> files);
 ///
 /// The file name is reduced to its base name (it can never escape the
 /// temp directory) and the file is deleted again after sharing, so the
-/// full data dump does not linger in the cache (A-37).
+/// full data dump does not linger in the cache.
 class TempFileShareService implements ShareService {
   TempFileShareService({
     Future<Directory> Function()? tempDirectory,

@@ -28,7 +28,7 @@ final connectivityServiceProvider = Provider<ConnectivityService>((ref) {
   return ConnectivityPlusService();
 });
 
-/// Builds the chat system prompt from live app state (SPEC 6.2).
+/// Builds the chat system prompt from live app state.
 final promptBuilderProvider = Provider<PromptBuilder>((ref) {
   return PromptBuilder(
     settings: ref.watch(settingsRepositoryProvider),
@@ -38,14 +38,14 @@ final promptBuilderProvider = Provider<PromptBuilder>((ref) {
   );
 });
 
-/// Hook called after an assistant reply is persisted (PLAN 6.3).
+/// Hook called after an assistant reply is persisted.
 ///
-/// Runs the word judge (7.1) and the notes scheduler threshold check (7.4).
+/// Runs the word judge and the notes scheduler threshold check.
 /// Takes the conversation id so background jobs know which conversation
 /// finished. Failures are caught inside the jobs and only logged.
 typedef ChatReplyHook = Future<void> Function(int conversationId);
 
-/// Background notes updater built from live app state (PLAN 7.3).
+/// Background notes updater built from live app state.
 final notesUpdaterProvider = Provider<NotesUpdater>((ref) {
   return NotesUpdater(
     chats: ref.read(chatRepositoryProvider),
@@ -57,7 +57,7 @@ final notesUpdaterProvider = Provider<NotesUpdater>((ref) {
   );
 });
 
-/// Background tutor scheduler (PLAN 7.4, SPEC 5.6).
+/// Background tutor scheduler.
 final tutorSchedulerProvider = Provider<TutorScheduler>((ref) {
   return TutorScheduler(
     chats: ref.read(chatRepositoryProvider),
@@ -66,7 +66,7 @@ final tutorSchedulerProvider = Provider<TutorScheduler>((ref) {
   );
 });
 
-/// Default hook runs the word judge (7.1) and the scheduler check (7.4).
+/// Default hook runs the word judge and the scheduler check.
 final chatReplyHookProvider = Provider<ChatReplyHook>((ref) {
   return (int conversationId) async {
     final AppDatabase db = ref.read(appDatabaseProvider);
@@ -89,7 +89,7 @@ final chatReplyHookProvider = Provider<ChatReplyHook>((ref) {
   };
 });
 
-/// Chat state for one conversation (PLAN 6.3, SPEC 5.3).
+/// Chat state for one conversation.
 class ChatState {
   const ChatState({
     required this.messages,
@@ -163,7 +163,7 @@ class _RoundOutcome {
   final bool stopped;
 }
 
-/// Riverpod controller for one conversation (PLAN 6.3, SPEC 5.3).
+/// Riverpod controller for one conversation.
 ///
 /// Flow: not configured -> [NotConfiguredFailure]; offline ->
 /// [OfflineFailure] (typed text kept in [ChatState.draft]); otherwise the
@@ -171,7 +171,7 @@ class _RoundOutcome {
 /// message is persisted on completion or on [stop] when non-empty. A
 /// mid-stream error discards the partial text and exposes the failure.
 /// [retry] regenerates the reply to the last user message. Chat requests
-/// include the `update_rules` tool (PLAN 6.8, SPEC 6.4, 5.7).
+/// include the `update_rules` tool.
 class ChatController extends Notifier<ChatState> {
   ChatController(this.conversationId);
 
@@ -308,7 +308,7 @@ class ChatController extends Notifier<ChatState> {
         clearError: true,
       );
       // Fire-and-forget: the Stop button must not wait for the background
-      // tutor jobs (A-36).
+      // tutor jobs.
       unawaited(_notifyHook());
     } catch (_) {
       if (ref.mounted) {
@@ -513,7 +513,7 @@ class ChatController extends Notifier<ChatState> {
   ///
   /// Returns false and exposes the failure when not ready. When [text] is
   /// non-null the typed text is preserved in [ChatState.draft] so the UI
-  /// can keep it in the input (SPEC 5.3).
+  /// can keep it in the input.
   Future<bool> _checkReady(String? text) async {
     bool configured = false;
     try {
@@ -579,14 +579,14 @@ class ChatController extends Notifier<ChatState> {
 
   /// Streams [request] and persists the assistant reply on completion.
   ///
-  /// Chat requests include the `update_rules` tool (SPEC 6.4, 5.7). Up to
+  /// Chat requests include the `update_rules` tool. Up to
   /// [updateRulesMaxRounds] tool rounds run per user message; each round
   /// validates args, writes `rules.md` via [DocumentStore], appends an
   /// `event` message, sends the tool result back, and streams the model's
   /// final reply. Mid-stream errors discard the partial text.
   Future<void> _runStream(List<LlmMessage> request) async {
     // A streaming reply keeps the controller alive even if the screen is
-    // closed meanwhile, so the reply is still persisted (A-31).
+    // closed meanwhile, so the reply is still persisted.
     final keepAlive = ref.keepAlive();
     try {
       await _runStreamBody(request);
@@ -706,7 +706,7 @@ class ChatController extends Notifier<ChatState> {
         clearError: true,
       );
       // Fire-and-forget: auto-play must not wait for the background tutor
-      // jobs (A-36).
+      // jobs.
       unawaited(_notifyHook());
     } catch (_) {
       if (ref.mounted) {
@@ -889,7 +889,7 @@ class ChatController extends Notifier<ChatState> {
 /// Chat controller family, keyed by conversation id.
 ///
 /// Auto-disposed: a controller (and its stream subscription) lives only
-/// while its conversation is watched or a reply is streaming (A-31).
+/// while its conversation is watched or a reply is streaming.
 final chatControllerProvider =
     NotifierProvider.family<ChatController, ChatState, int>(
       (int arg) => ChatController(arg),

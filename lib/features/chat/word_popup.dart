@@ -15,10 +15,10 @@ import 'package:parley/services/tts/tts_service.dart';
 import 'package:parley/services/tutor/tap_again_policy.dart';
 
 /// Shown when the tapped word has no dictionary unit and the device is
-/// offline (SPEC 5.5, exact string).
+/// offline (exact string).
 const String wordPopupOfflineMessage = 'Translation isn\'t available offline.';
 
-/// Opens the word popup bottom sheet (SPEC 5.5).
+/// Opens the word popup bottom sheet.
 Future<void> showWordPopup({
   required BuildContext context,
   required String surface,
@@ -39,7 +39,7 @@ Future<void> showWordPopup({
   );
 }
 
-/// Word popup bottom sheet (SPEC 5.5, PLAN 6.6).
+/// Word popup bottom sheet.
 class WordPopup extends ConsumerStatefulWidget {
   const WordPopup({
     super.key,
@@ -81,7 +81,7 @@ class _WordPopupState extends ConsumerState<WordPopup> {
     }
   }
 
-  /// Best-effort tap-as-Again review (PLAN 7.2, SPEC 5.5).
+  /// Best-effort tap-as-Again review.
   ///
   /// Opening the popup on a non-Known dictionary unit counts as an Again
   /// review with source `tap`, at most once per 24 h per unit. Failures
@@ -188,7 +188,7 @@ class _WordPopupState extends ConsumerState<WordPopup> {
   }
 
   /// Looks up the local dictionary sources (user dictionaries, then the
-  /// bundle, SPEC 5.12); a broken source just means a miss.
+  /// bundle); a broken source just means a miss.
   Future<DictionaryEntry?> _lookupDictionary() async {
     try {
       return await ref
@@ -239,8 +239,8 @@ class _WordPopupState extends ConsumerState<WordPopup> {
   /// Fields for a new unit: the local dictionary spelling wins over the
   /// tapped surface (lookups are case-insensitive, so "Nice" must not enter
   /// the user's dictionary when the dictionary spells the word "nice"); the
-  /// lemma, or the token itself, is the AI fallback (SPEC 5.5).
-  /// Meanings are not stored; they resolve live (PLAN 19.1).
+  /// lemma, or the token itself, is the AI fallback.
+  /// Meanings are not stored; they resolve live.
   ({String text, List<String> forms}) _newUnitFields() {
     final String lemma = _fetched?.lemma.trim() ?? '';
     final String dictionaryKey = _local?.textKey.trim() ?? '';
@@ -318,7 +318,7 @@ class _WordPopupState extends ConsumerState<WordPopup> {
     }
   }
 
-  /// Explains that the shown meaning is AI-generated (SPEC 5.5).
+  /// Explains that the shown meaning is AI-generated.
   void _explainAiTranslation() {
     showDialog<void>(
       context: context,

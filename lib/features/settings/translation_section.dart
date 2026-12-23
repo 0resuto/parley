@@ -5,7 +5,7 @@ import 'package:parley/services/settings/settings_repository.dart';
 import 'settings_providers.dart';
 import 'settings_section.dart';
 
-/// Translation settings (SPEC 5.10): the AI in-sentence meaning switch
+/// Translation settings: the AI in-sentence meaning switch
 /// and the meaning language.
 class TranslationSection extends ConsumerStatefulWidget {
   const TranslationSection({super.key});

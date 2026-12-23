@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:parley/core/failures.dart';
 import 'package:parley/services/llm/llm_client.dart';
 
-/// Extracts the first JSON object from raw LLM output (SPEC 6.7).
+/// Extracts the first JSON object from raw LLM output.
 ///
 /// Strips ``` fences, finds the first balanced `{...}` (ignoring braces
 /// inside double-quoted strings), decodes it. The result must be a JSON
@@ -85,7 +85,7 @@ String _firstBalancedObject(String source) {
   throw const InvalidResponseFailure();
 }
 
-/// Part of speech from the translate contract (SPEC 6.3).
+/// Part of speech from the translate contract.
 enum TranslatePos {
   noun('noun'),
   verb('verb'),
@@ -108,7 +108,7 @@ enum TranslatePos {
   }
 }
 
-/// Validated translate result (SPEC 6.3).
+/// Validated translate result.
 class TranslateResult {
   const TranslateResult({
     required this.lemma,
@@ -123,7 +123,7 @@ class TranslateResult {
   final String translation;
 
   /// Meaning in the given sentence; equals [translation] when the
-  /// model did not send a different one (SPEC 6.3).
+  /// model did not send a different one.
   final String translationInContext;
 
   final TranslatePos pos;
@@ -161,7 +161,7 @@ TranslateResult validateTranslateJson(Map<String, dynamic> json) {
   );
 }
 
-/// Word-judge rating label (SPEC 6.5).
+/// Word-judge rating label.
 enum JudgeRating {
   again('again'),
   hard('hard'),
@@ -195,7 +195,7 @@ class WordJudgeRating {
   final String reason;
 }
 
-/// Validated word-judge result (SPEC 6.5).
+/// Validated word-judge result.
 class WordJudgeResult {
   const WordJudgeResult({required this.ratings});
 
@@ -205,7 +205,7 @@ class WordJudgeResult {
 /// Validates a decoded word-judge JSON object.
 ///
 /// Each entry is validated on its own: a malformed entry is skipped so
-/// the valid ratings still apply (SPEC 5.6). Only a `ratings` value that
+/// the valid ratings still apply. Only a `ratings` value that
 /// is not a list makes the whole response invalid.
 WordJudgeResult validateWordJudgeJson(Map<String, dynamic> json) {
   final Object? ratings = json['ratings'];
@@ -243,13 +243,13 @@ WordJudgeResult validateWordJudgeJson(Map<String, dynamic> json) {
   return WordJudgeResult(ratings: parsed);
 }
 
-/// Runs a JSON job through [client] with the one-retry rule (SPEC 6.7).
+/// Runs a JSON job through [client] with the one-retry rule.
 ///
 /// Calls `complete`, extracts and validates the JSON. On an
 /// [InvalidResponseFailure] from the extraction or the validator retries
 /// once with the extra user line `Return ONLY the JSON object.`
 /// A failure from `complete` itself (an HTTP 400/404 included) propagates
-/// without retry: the same request would fail the same way (A-20).
+/// without retry: the same request would fail the same way.
 Future<T> completeJson<T>(
   LlmClient client,
   List<LlmMessage> messages,

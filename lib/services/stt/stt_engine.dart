@@ -1,4 +1,4 @@
-/// Speech-recognition engines available in Settings (SPEC 5.10).
+/// Speech-recognition engines available in Settings.
 enum SttEngineKind {
   /// The Moonshine Tiny model (fast, small download).
   moonshine,

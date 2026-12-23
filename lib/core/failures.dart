@@ -1,4 +1,4 @@
-/// Failures with user-visible messages (SPEC 5.9).
+/// Failures with user-visible messages.
 sealed class AppFailure implements Exception {
   const AppFailure();
 

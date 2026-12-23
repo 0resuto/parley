@@ -12,7 +12,7 @@ import 'package:parley/services/dictionary/dsl/index_dictionary_source.dart';
 import 'package:parley/services/dictionary/stardict/stardict_source.dart';
 import 'package:parley/services/dictionary/user_dictionary_lookup.dart';
 
-/// Storage for imported user dictionaries (SPEC 5.12).
+/// Storage for imported user dictionaries.
 ///
 /// Only metadata lives in the app database; the dictionary data stays in
 /// its original files under the row's `path`, read through a cached
@@ -127,9 +127,9 @@ class UserDictionaryRepository implements UserDictionaryLookup {
 
   /// Removes a dictionary: the metadata row and, best-effort, its files.
   ///
-  /// Only paths inside the dictionaries root are deleted (A-54): a row
+  /// Only paths inside the dictionaries root are deleted: a row
   /// with a corrupted path must never delete arbitrary files. Remaining
-  /// positions are compacted back to 0..n-1 (A-55).
+  /// positions are compacted back to 0..n-1.
   Future<void> remove(int id) async {
     final List<UserDictionaryRow> rows = await (_db.select(
       _db.dictionaries,
@@ -202,7 +202,7 @@ class UserDictionaryRepository implements UserDictionaryLookup {
     for (final UserDictionaryRow row in rows) {
       try {
         // Source creation is inside the try too: a dictionary that cannot
-        // even be opened must not break the chain (A-53).
+        // even be opened must not break the chain.
         final DictionaryService? source = _sourceFor(row);
         if (source == null) {
           continue;

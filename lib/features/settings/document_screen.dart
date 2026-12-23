@@ -6,7 +6,7 @@ import 'package:parley/core/ui/state_views.dart';
 import 'package:parley/services/documents/document_store.dart';
 import 'settings_providers.dart';
 
-/// Shared Rules / Notes viewer and editor (SPEC 5.10).
+/// Shared Rules / Notes viewer and editor.
 ///
 /// View shows the current text, Edit opens a plain multiline field with a
 /// `used / limit` counter (Save disabled over the limit), History lists
@@ -116,7 +116,7 @@ class _DocumentScreenState extends ConsumerState<DocumentScreen> {
       final String latest = await store.read(widget.kind);
       if (latest != _editBase) {
         // The notes updater (or a restore) changed the document while the
-        // editor was open; let an explicit second Save overwrite it (A-26).
+        // editor was open; let an explicit second Save overwrite it.
         _editBase = latest;
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(

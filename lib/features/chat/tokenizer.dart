@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:parley/data/models/unit.dart';
 import 'package:parley/features/dictionary/dictionary_providers.dart';
 
-/// Words match `[A-Za-z]+(?:['’-][A-Za-z]+)*` (SPEC 5.4).
+/// Words match `[A-Za-z]+(?:['’-][A-Za-z]+)*`.
 ///
 /// The class covers `'`, `’` (U+2019) and `-`.
 final RegExp wordRegExp = RegExp("([A-Za-z]+(?:['’\\-][A-Za-z]+)*)");
@@ -13,7 +13,7 @@ final RegExp wordRegExp = RegExp("([A-Za-z]+(?:['’\\-][A-Za-z]+)*)");
 /// `[[word]]` markers are stripped from display (and TTS).
 final RegExp markerRegExp = RegExp(r'\[\[([^\[\]]+?)\]\]');
 
-/// Lookup index for chat rendering (PLAN 6.5).
+/// Lookup index for chat rendering.
 ///
 /// Maps normalized keys to units, including `forms`. Phrase units (keys
 /// with spaces) are also kept in [phrases] for token-sequence matching.
@@ -121,7 +121,7 @@ class ChatSpan {
   /// Normalized key (single word) or joined phrase key.
   final String? key;
 
-  /// Sentence containing the word (for the popup in 6.6).
+  /// Sentence containing the word (for the popup).
   final String sentence;
 
   /// Matching dictionary unit, if any.

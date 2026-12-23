@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:parley/core/json_extract.dart';
 import 'package:parley/services/llm/llm_client.dart';
 
-/// Language meanings are translated into when the setting is not set
-/// (SPEC 5.10). The bundled dictionary is English-Russian, so this matches.
+/// Language meanings are translated into when the setting is not set.
+/// The bundled dictionary is English-Russian, so this matches.
 const String defaultMeaningLanguage = 'ru';
 
 const Map<String, String> _meaningLanguageNames = {
@@ -45,8 +45,7 @@ String meaningLanguageName(String code) {
   return _meaningLanguageNames[normalized] ?? normalized;
 }
 
-/// Verbatim system prompt for translation, filled with the meaning language
-/// (SPEC 6.3).
+/// Verbatim system prompt for translation, filled with the meaning language.
 String translateSystemPrompt(String meaningLanguage) {
   final String language = meaningLanguageName(meaningLanguage);
   return 'You are a precise English-$language dictionary. Output ONLY JSON: '
@@ -59,7 +58,7 @@ String translateSystemPrompt(String meaningLanguage) {
       'pos is the part of speech.';
 }
 
-/// Builds the non-streaming translate request (SPEC 6.3).
+/// Builds the non-streaming translate request.
 List<LlmMessage> buildTranslateMessages(
   String surface,
   String sentence, {
@@ -77,7 +76,7 @@ List<LlmMessage> buildTranslateMessages(
   ];
 }
 
-/// In-memory translate cache for one app session (SPEC 5.5).
+/// In-memory translate cache for one app session.
 ///
 /// Keyed by the word, the sentence it was tapped in and the meaning
 /// language: the contextual meaning and the translation language both

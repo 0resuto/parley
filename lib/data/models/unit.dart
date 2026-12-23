@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:parley/core/constants.dart';
 import 'package:parley/services/srs/srs_service.dart';
 
-/// Dictionary status, derived and never stored (SPEC 4.2).
+/// Dictionary status, derived and never stored.
 enum UnitStatus {
   /// Phase new, not marked known.
   newUnit,
@@ -21,12 +21,12 @@ enum UnitStatus {
   known,
 }
 
-/// Hand-written dictionary unit (SPEC 4.1).
+/// Hand-written dictionary unit.
 ///
 /// Mirrors the `units` table. [forms] holds extra normalized keys
 /// (inflections, surface forms). [textKey] is [normalizeKey(text)].
 /// Meanings are not stored: they resolve live from the active dictionary
-/// sources (PLAN 19.1).
+/// sources.
 class Unit {
   const Unit({
     required this.id,
@@ -144,7 +144,7 @@ String normalizeKey(String input) {
   return trimmed.replaceAll(RegExp(r'\s+'), ' ');
 }
 
-/// Derived status per SPEC 4.2.
+/// Derived status.
 ///
 /// Review units with null stability count as [UnitStatus.young].
 UnitStatus statusOf(Unit unit) {
@@ -166,7 +166,7 @@ UnitStatus statusOf(Unit unit) {
   }
 }
 
-/// True for New, Learning and Young (SPEC 4.2, tutor target words).
+/// True for New, Learning and Young (tutor target words).
 bool isTargetWord(Unit unit) {
   final UnitStatus status = statusOf(unit);
   return status == UnitStatus.newUnit ||

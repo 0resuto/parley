@@ -8,7 +8,7 @@ import 'stt_engine_controller.dart';
 import 'stt_models_controller.dart';
 import 'settings_section.dart';
 
-/// Offline speech-model selection and downloads (SPEC 5.10).
+/// Offline speech-model selection and downloads.
 class SttModelsSection extends ConsumerWidget {
   const SttModelsSection({super.key});
 

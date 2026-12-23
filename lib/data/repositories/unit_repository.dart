@@ -4,7 +4,7 @@ import 'package:parley/data/db/database.dart' as db;
 import 'package:parley/data/models/unit.dart';
 import 'package:parley/services/srs/srs_service.dart';
 
-/// Dictionary storage (PLAN 2.2).
+/// Dictionary storage.
 ///
 /// Time comes from [Clock]; new units get a fresh FSRS card from
 /// [SrsService]. `setKnown` only flips the flag so un-marking Known
@@ -59,7 +59,7 @@ class UnitRepository {
 
   /// Adds many units in one transaction, preserving order.
   ///
-  /// Used by the CSV import (A-13): one transaction instead of one commit
+  /// Used by the CSV import: one transaction instead of one commit
   /// per row, so a large file does not take minutes.
   Future<List<Unit>> addAll(List<String> texts) {
     return _db.transaction(() async {
@@ -73,7 +73,7 @@ class UnitRepository {
 
   /// Every normalized key in the dictionary: `text_key` plus stored forms.
   ///
-  /// One query for bulk duplicate checks (A-13, CSV import) instead of a
+  /// One query for bulk duplicate checks (CSV import) instead of a
   /// full-table scan per key.
   Future<Set<String>> allKeys() async {
     final List<TypedResult> rows = await (_db.selectOnly(
@@ -151,7 +151,7 @@ class UnitRepository {
     final Unit? updated = await getById(unit.id);
     if (updated == null) {
       // A missing id must surface as an explicit error, not a TypeError
-      // from a null check (A-51).
+      // from a null check.
       throw ArgumentError('unit not found');
     }
     return updated;
@@ -178,7 +178,7 @@ class UnitRepository {
   ///
   /// Unlike [update], this never writes a stale [Unit] model back, so a
   /// review that happened while the edit screen was open survives the
-  /// save (A-24). Forms are renormalized against the new key.
+  /// save. Forms are renormalized against the new key.
   /// Throws when [text] is blank or the new key collides.
   Future<Unit> updateWord(int id, {required String text}) async {
     final String trimmed = text.trim();

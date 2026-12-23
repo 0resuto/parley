@@ -5,7 +5,7 @@ import 'settings_providers.dart';
 import 'settings_section.dart';
 import 'stt_models_section.dart';
 
-/// Voice settings (SPEC 5.10): auto-play replies, speech speed and voice input.
+/// Voice settings: auto-play replies, speech speed and voice input.
 class VoiceSection extends ConsumerStatefulWidget {
   const VoiceSection({super.key});
 

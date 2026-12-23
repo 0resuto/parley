@@ -13,7 +13,7 @@ import 'package:parley/services/settings/secure_key_store.dart';
 import 'package:parley/services/settings/settings_repository.dart';
 import 'package:parley/services/settings/stt_settings.dart';
 
-/// Tutor documents. In-memory until task 5.1 provides the file version.
+/// Tutor documents. In-memory by default; the app uses a file-backed store.
 final documentStoreProvider = Provider<DocumentStore>((ref) {
   return MemoryDocumentStore();
 });
@@ -53,7 +53,7 @@ final modelCatalogProvider = Provider<ModelCatalog>((ref) {
   return ModelCatalog();
 });
 
-/// JSON export/import (task 2.6).
+/// JSON export/import.
 final exportServiceProvider = Provider<ExportService>((ref) {
   return ExportService(
     database: ref.watch(appDatabaseProvider),
@@ -63,7 +63,7 @@ final exportServiceProvider = Provider<ExportService>((ref) {
   );
 });
 
-/// CSV import (task 2.7).
+/// CSV import.
 final csvImporterProvider = Provider<CsvImporter>((ref) {
   return CsvImporter(units: ref.watch(unitRepositoryProvider));
 });

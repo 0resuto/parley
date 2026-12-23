@@ -1,4 +1,4 @@
-/// Shared limits and thresholds from the SPEC.
+/// Shared limits and thresholds.
 const int rulesLimit = 6000;
 const int notesLimit = 8000;
 const int historyVersionsKept = 20;
@@ -28,7 +28,7 @@ const int llmMaxRetries = 2;
 const Duration llmRetryDelayFirst = Duration(seconds: 1);
 const Duration llmRetryDelaySecond = Duration(seconds: 3);
 
-/// HTTP timeouts for LLM requests (A-12): a stalled connection must fail
+/// HTTP timeouts for LLM requests: a stalled connection must fail
 /// instead of hanging the app (a stuck `complete` would keep the tutor
 /// scheduler "running" forever). Receive allows slow first tokens from
 /// local servers; the overall cap bounds trickling non-streaming bodies.

@@ -16,7 +16,7 @@ import 'voice_section.dart';
 
 enum _DataAction { export, importJson, importCsv }
 
-/// Settings screen (SPEC 5.10).
+/// Settings screen.
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
@@ -25,7 +25,7 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
-  /// Guards the data actions from a second start (A-15).
+  /// Guards the data actions from a second start.
   bool _busy = false;
 
   /// Which data action is currently running, for its own progress row.
@@ -65,7 +65,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       return;
     }
     // Busy is set before the picker so a double tap cannot open two
-    // pickers (A-15).
+    // pickers.
     setState(() {
       _busy = true;
     });
@@ -146,7 +146,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       return;
     }
     // Busy is set before the picker so a double tap cannot open two
-    // pickers (A-15).
+    // pickers.
     setState(() {
       _busy = true;
     });

@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 
-/// Formats a unit's due date relative to [now] (SPEC 4.3).
+/// Formats a unit's due date relative to [now].
 ///
 /// Past due dates read as overdue, future dates as due in.
 /// Distant dates fall back to an absolute date via `intl`.

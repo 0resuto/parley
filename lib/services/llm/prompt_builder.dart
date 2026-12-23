@@ -5,15 +5,15 @@ import 'package:parley/services/documents/document_store.dart';
 import 'package:parley/services/llm/llm_client.dart';
 import 'package:parley/services/settings/settings_repository.dart';
 
-/// Line in `notes.md` that enables the onboarding sentence (SPEC 6.2).
+/// Line in `notes.md` that enables the onboarding sentence.
 const String onboardingStatusLine = 'Status: not assessed yet';
 
-/// Onboarding sentence appended to the SESSION block (SPEC 6.2, verbatim).
+/// Onboarding sentence appended to the SESSION block (verbatim).
 const String onboardingPromptLine =
     'ONBOARDING: the user\'s language profile has not been written yet. '
     'Follow the Onboarding section of RULES now.';
 
-/// Base block template (SPEC 6.2, verbatim except `{percent}`).
+/// Base block template (verbatim except `{percent}`).
 const String promptBaseTemplate =
     'You are the user\'s English conversation partner inside a language-learning app.\n'
     'Write ONLY in English.\n'
@@ -26,7 +26,7 @@ const String promptBaseTemplate =
     'If the user asks what a word means, explain it simply in English using words they know, with a short example.\n'
     'Rules: you may change the RULES document only by calling the update_rules tool, and ONLY when the user clearly and directly asks you to change the rules. Never change the rules on your own initiative. The NOTES are maintained automatically; do not mention them unless relevant.';
 
-/// Formats [today] as `YYYY-MM-DD` (SPEC 6.2).
+/// Formats [today] as `YYYY-MM-DD`.
 String formatPromptDate(DateTime today) {
   final DateTime utc = today.toUtc();
   final String month = utc.month.toString().padLeft(2, '0');
@@ -34,9 +34,9 @@ String formatPromptDate(DateTime today) {
   return '${utc.year}-$month-$day';
 }
 
-/// Builds the chat system prompt exactly per SPEC 6.2.
+/// Builds the chat system prompt verbatim.
 ///
-/// Blocks are joined by a blank line in SPEC order. The target and known
+/// Blocks are joined by a blank line in a fixed order. The target and known
 /// blocks are omitted when their word lists are empty. Lists are truncated
 /// to [targetWordsMax] / [recentlyKnownMax] defensively; callers normally
 /// pass already-limited lists from [UnitRepository].
@@ -82,7 +82,7 @@ String buildSystemPromptText({
   return parts.join('\n\n');
 }
 
-/// Assembles the chat system prompt from live app state (SPEC 6.2).
+/// Assembles the chat system prompt from live app state.
 ///
 /// Time comes from [Clock]; target words use [UnitRepository.targetWords]
 /// (due now first, then newest) and known words use

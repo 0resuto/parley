@@ -2,7 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'secure_key_store.dart';
 
-/// App settings (SPEC 5.10).
+/// App settings.
 ///
 /// Api key lives in [SecureKeyStore], everything else in SharedPreferences.
 abstract class SettingsRepository {
@@ -17,10 +17,10 @@ abstract class SettingsRepository {
   double get speechSpeed;
 
   /// True when the word popup may ask the AI for the in-sentence meaning
-  /// (extra tokens); false keeps the dictionary meaning only (SPEC 5.10).
+  /// (extra tokens); false keeps the dictionary meaning only.
   bool get contextTranslation;
 
-  /// Language code the AI translates meanings into (SPEC 5.10, default `ru`).
+  /// Language code the AI translates meanings into (default `ru`).
   String get meaningLanguage;
 
   Future<void> setBaseUrl(String value);

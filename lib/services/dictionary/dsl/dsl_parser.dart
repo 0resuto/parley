@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-/// One DSL card (SPEC 5.12).
+/// One DSL card.
 class DslEntry {
   const DslEntry({
     required this.word,
@@ -126,7 +126,7 @@ class _DslState {
   String? _word;
   String? _transcription;
   bool _inCard = false;
-  bool _pendingCr = false; // A \r may pair with \n or end a line (T-10).
+  bool _pendingCr = false; // A \r may pair with \n or end a line.
 
   DslEntry? acceptCharacter(String character) {
     if (_pendingCr) {
@@ -171,7 +171,7 @@ class _DslState {
     if (line.trim().isEmpty) {
       return _finishCard();
     }
-    // Definitions are indented; accept a tab or spaces (A-42).
+    // Definitions are indented; accept a tab or spaces.
     final String indented = line.trimLeft();
     if (indented != line) {
       if (!_inCard) {

@@ -27,14 +27,14 @@ final unitRepositoryProvider = Provider<UnitRepository>((ref) {
   return UnitRepository(db, clock: clock);
 });
 
-/// Root directory of the imported dictionary files (SPEC 5.12).
+/// Root directory of the imported dictionary files.
 ///
 /// Tests override this with a temporary directory.
 final dictionaryFileStoreProvider = Provider<DictionaryFileStore>((ref) {
   return AppDocumentsDictionaryFileStore();
 });
 
-/// Metadata storage for imported user dictionaries (SPEC 5.12).
+/// Metadata storage for imported user dictionaries.
 final userDictionaryRepositoryProvider = Provider<UserDictionaryRepository>((
   ref,
 ) {
@@ -47,24 +47,24 @@ final userDictionaryRepositoryProvider = Provider<UserDictionaryRepository>((
   return repository;
 });
 
-/// The user-dictionary lookup seam used by the resolver (SPEC 5.12).
+/// The user-dictionary lookup seam used by the resolver.
 ///
 /// Tests override this with a fake; the app uses the repository above.
 final userDictionaryLookupProvider = Provider<UserDictionaryLookup>((ref) {
   return ref.watch(userDictionaryRepositoryProvider);
 });
 
-/// All imported dictionaries, highest priority first (SPEC 5.12).
+/// All imported dictionaries, highest priority first.
 final userDictionariesProvider = StreamProvider<List<UserDictionary>>((ref) {
   return ref.watch(userDictionaryRepositoryProvider).watchAll();
 });
 
-/// Runs dictionary imports, by default in a background isolate (SPEC 5.12).
+/// Runs dictionary imports, by default in a background isolate.
 final dictionaryImportRunnerProvider = Provider<DictionaryImportRunner>((ref) {
   return IsolateImportRunner();
 });
 
-/// Imports dictionary files into the documents directory (SPEC 5.12).
+/// Imports dictionary files into the documents directory.
 final dictionaryImporterProvider = Provider<DictionaryImporter>((ref) {
   return FileDictionaryImporter(
     dictionaries: ref.watch(userDictionaryRepositoryProvider),
@@ -74,7 +74,7 @@ final dictionaryImporterProvider = Provider<DictionaryImporter>((ref) {
   );
 });
 
-/// Bundled dictionary lookups (SPEC 5.11).
+/// Bundled dictionary lookups.
 ///
 /// Defaults to an empty service so tests and startup before `main()`'s
 /// override never crash; every word then falls back to the LLM.
@@ -82,8 +82,7 @@ final dictionaryServiceProvider = Provider<DictionaryService>((ref) {
   return EmptyDictionaryService();
 });
 
-/// Resolves meanings at display time from the current sources
-/// (PLAN 19.1, SPEC 5.12).
+/// Resolves meanings at display time from the current sources.
 final meaningResolverProvider = Provider<MeaningResolver>((ref) {
   return MeaningResolver(
     dictionary: ref.watch(dictionaryServiceProvider),

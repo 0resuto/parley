@@ -72,7 +72,7 @@ class SttState {
   }
 }
 
-/// Controls voice input for the chat composer (SPEC 5.8).
+/// Controls voice input for the chat composer.
 ///
 /// Stops TTS before opening the microphone so the tutor's voice is not
 /// recognized as user speech. The controller only manages recognition state;

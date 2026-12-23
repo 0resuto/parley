@@ -1,6 +1,6 @@
 import 'stt_engine.dart';
 
-/// One downloadable offline speech model (SPEC 5.10).
+/// One downloadable offline speech model.
 class SttModel {
   const SttModel({
     required this.engine,

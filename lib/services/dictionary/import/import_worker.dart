@@ -10,7 +10,7 @@ import 'package:parley/services/dictionary/stardict/dict_reader.dart';
 import 'package:parley/services/dictionary/stardict/stardict_index.dart';
 import 'package:parley/services/dictionary/stardict/stardict_metadata.dart';
 
-/// Phase of a running import (SPEC 5.12).
+/// Phase of a running import.
 enum ImportPhase { extracting, copying, indexing }
 
 /// Progress of a running import; [fraction] is null while indeterminate.
@@ -64,7 +64,7 @@ class ImportOutcome {
   final String? message;
 }
 
-/// Runs one dictionary import (SPEC 5.12).
+/// Runs one dictionary import.
 ///
 /// Pure file work: extracts an optional single `.zip` archive, detects one
 /// StarDict or DSL dictionary, copies its files into
@@ -72,7 +72,7 @@ class ImportOutcome {
 /// Returns a failure outcome instead of throwing so it can run in an
 /// isolate; the caller cleans the destination directory up.
 ///
-/// [maxArchiveEntries] and [maxExtractedBytes] cap `.zip` extraction (A-41)
+/// [maxArchiveEntries] and [maxExtractedBytes] cap `.zip` extraction
 /// so a hostile archive cannot fill the disk or the file table; tests pass
 /// small values.
 Future<ImportOutcome> runDictionaryImport(
@@ -145,7 +145,7 @@ Future<ImportOutcome> runDictionaryImport(
     return ImportOutcome.failure('The .zip archive could not be read.');
   } on FormatException {
     // A non-UTF-8 `.ifo` or `.dsl` is a user-fixable file problem, not
-    // an internal failure (A-46).
+    // an internal failure.
     return ImportOutcome.failure(
       'The dictionary file is not valid UTF-8 text.',
     );
@@ -241,7 +241,7 @@ Future<ImportOutcome> _importStarDict(
     );
   }
   // Decode explicitly: `readAsString` wraps a decode failure in a
-  // `FileSystemException`, which would surface as "Import failed." (A-46).
+  // `FileSystemException`, which would surface as "Import failed."
   final StarDictMetadata metadata = parseStarDictIfo(
     utf8.decode(await ifo.readAsBytes()),
   );

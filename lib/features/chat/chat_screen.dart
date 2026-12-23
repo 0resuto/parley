@@ -31,7 +31,7 @@ import 'word_popup.dart';
 
 export 'widgets/empty_chat.dart' show ChatStarterPrompt, chatStarterPrompts;
 
-/// Chat screen per SPEC 5.3 and 7 (PLAN 6.4).
+/// Chat screen.
 ///
 /// Message list (newest at bottom), multiline composer with Send / Stop,
 /// error banner with Retry or Settings, streaming text as plain [Text].
@@ -154,7 +154,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused) {
       cancelStt();
-      // Best-effort background notes update (PLAN 7.4, SPEC 5.6).
+      // Best-effort background notes update.
       // Never blocks the UI; failures are only logged.
       unawaited(ref.read(tutorSchedulerProvider).onAppPaused());
     }
@@ -185,8 +185,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     // Early failures (offline / not configured) keep the typed text in
     // [ChatState.draft]; success clears it. The field is cleared only when
     // it still holds the sent text in the same conversation, so a message
-    // typed during the stream (or after switching chats) is not wiped
-    // (A-32).
+    // typed during the stream (or after switching chats) is not wiped.
     if (state.draft.isEmpty && conversationId == id && _input.text == text) {
       _input.clear();
     }
@@ -232,7 +231,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     await _maybeAutoPlay(id);
   }
 
-  /// Toggles speech for one assistant message (PLAN 8.2, SPEC 5.8).
+  /// Toggles speech for one assistant message.
   ///
   /// Best-effort: TTS failures never break the chat UI.
   Future<void> _toggleSpeech(ChatMessage message) async {
@@ -245,7 +244,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     }
   }
 
-  /// Auto-plays the latest assistant reply when the setting is on (8.2).
+  /// Auto-plays the latest assistant reply when the setting is on.
   ///
   /// Called once after a completed send/retry. Stopped partials are not
   /// auto-played because [_stop] never calls this.
@@ -269,7 +268,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     }
   }
 
-  /// Starts or stops dictation (SPEC 5.8).
+  /// Starts or stops dictation.
   Future<void> _toggleMic() async {
     final SttState stt = ref.read(sttControllerProvider);
     if (stt.phase == SttPhase.listening) {
@@ -438,7 +437,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       ),
     );
     ref.listen<SttState>(sttControllerProvider, _onSttChanged);
-    // Follow the growing streamed reply, so new text stays visible (A-33).
+    // Follow the growing streamed reply, so new text stays visible.
     ref.listen(chatControllerProvider(id), (
       ChatState? previous,
       ChatState next,

@@ -5,8 +5,8 @@ import 'package:parley/services/dictionary/dictionary_service.dart';
 import 'dictionary_providers.dart';
 
 /// Shows a word's meaning resolved live from the local dictionary sources
-/// (user dictionaries, then the bundle; PLAN 19.1, SPEC 5.12). Renders the
-/// transcription too when the source provides one (PLAN 20.3); nothing
+/// (user dictionaries, then the bundle). Renders the
+/// transcription too when the source provides one; nothing
 /// while loading or when the word is missing.
 class WordMeaning extends ConsumerStatefulWidget {
   const WordMeaning({super.key, required this.textKey, this.style});
@@ -38,7 +38,7 @@ class _WordMeaningState extends ConsumerState<WordMeaning> {
 
   Future<void> _load() async {
     // Only the newest load may set the state: an older slow lookup must
-    // not overwrite a newer word's meaning (A-28).
+    // not overwrite a newer word's meaning.
     final int token = ++_loadToken;
     final String textKey = widget.textKey;
     DictionaryEntry? entry;

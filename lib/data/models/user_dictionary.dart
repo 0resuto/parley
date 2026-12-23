@@ -1,4 +1,4 @@
-/// One imported user dictionary (SPEC 5.12).
+/// One imported user dictionary.
 ///
 /// Metadata only: the dictionary data stays in its original files under
 /// [path]; nothing is copied into the app database.

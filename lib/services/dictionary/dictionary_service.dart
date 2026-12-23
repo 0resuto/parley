@@ -3,7 +3,7 @@ import 'package:drift/drift.dart'
 
 import 'package:parley/data/models/unit.dart';
 
-/// Language of the bundled dictionary (SPEC 5.11); it is only consulted
+/// Language of the bundled dictionary; it is only consulted
 /// when the meaning language setting matches it.
 const String bundledDictionaryLanguage = 'ru';
 
@@ -17,7 +17,7 @@ class DictionarySourceException implements Exception {
   String toString() => message;
 }
 
-/// One dictionary lookup result (SPEC 5.11, 5.5).
+/// One dictionary lookup result.
 ///
 /// Extensible: sources that carry richer data (transcription, examples)
 /// fill the optional fields; the LLM fallback leaves them empty.
@@ -42,7 +42,7 @@ class DictionaryEntry {
   final List<String> examples;
 }
 
-/// Bundled dictionary lookups (SPEC 5.11).
+/// Bundled dictionary lookups.
 abstract class DictionaryService {
   /// Returns the entry for [wordKey] or null when the word is missing.
   ///
@@ -82,7 +82,7 @@ class DictionaryExecutorUser implements QueryExecutorUser {
 /// Read-only SQLite implementation over the bundled dictionary copy.
 ///
 /// The database is the compact `entry(text_key, translation)` table built by
-/// `tool/build_dictionary.py` from WikDict en-ru (CC BY-SA, SPEC 5.11).
+/// `tool/build_dictionary.py` from WikDict en-ru (CC BY-SA).
 class SqliteDictionaryService implements DictionaryService {
   SqliteDictionaryService(this._executor);
 

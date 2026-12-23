@@ -2,14 +2,14 @@ import 'dart:convert';
 
 import 'package:fsrs/fsrs.dart' as fsrs;
 
-/// Card phase stored in the database (SPEC 4.1).
+/// Card phase stored in the database.
 ///
 /// Values match the `units.phase` column: 0 new, 1 learning, 2 review,
 /// 3 relearning. The underlying `fsrs` package has no "new" state, so a
 /// freshly created card is [CardPhase.isNew] and becomes learning/review/
 /// relearning after its first review.
 enum CardPhase {
-  /// Never reviewed (SPEC 'new').
+  /// Never reviewed ('new').
   isNew(0),
 
   /// First learning steps.
@@ -41,7 +41,7 @@ enum CardPhase {
   }
 }
 
-/// Review rating, ints match the `reviews.rating` column (SPEC 4.1).
+/// Review rating, ints match the `reviews.rating` column.
 enum Rating {
   again(1),
   hard(2),
@@ -72,7 +72,7 @@ enum Rating {
 ///
 /// Thin wrapper over `fsrs.Card`: all fields needed to resume scheduling
 /// are stored, so [toJson]/[fromJson] round-trips without loss. [due],
-/// [stability] and [lastReview] mirror the SPEC 4.1 columns.
+/// [stability] and [lastReview] mirror the database columns.
 class SrsCard {
   const SrsCard({
     required this.phase,
@@ -108,7 +108,7 @@ class SrsCard {
     return SrsCard(
       phase: CardPhase.fromValue(map['phase'] as int),
       due: DateTime.parse(map['due'] as String),
-      // (A-59) JSON round trips may store whole numbers as int.
+      // JSON round trips may store whole numbers as int.
       stability: (map['stability'] as num?)?.toDouble(),
       lastReview: map['lastReview'] != null
           ? DateTime.parse(map['lastReview'] as String)
@@ -160,7 +160,7 @@ class SrsCard {
   }
 }
 
-/// FSRS wrapper (PLAN 2.1).
+/// FSRS wrapper.
 ///
 /// All time comes from the caller (`now`); this class never reads the
 /// system clock, so tests stay deterministic. Fuzzing is off for

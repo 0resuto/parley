@@ -3,13 +3,13 @@ import 'dart:isolate';
 
 import 'import_worker.dart';
 
-/// Runs import jobs (SPEC 5.12).
+/// Runs import jobs.
 ///
 /// Behind an interface so tests can run the worker inline while the app
 /// uses a background isolate.
 abstract class DictionaryImportRunner {
   /// Runs one import job. While a job is running, a second [run] is
-  /// rejected with an immediate failure outcome (A-15) instead of
+  /// rejected with an immediate failure outcome instead of
   /// clobbering the running job's state.
   Future<ImportOutcome> run(
     ImportRequest request, {
@@ -35,7 +35,7 @@ class IsolateImportRunner implements DictionaryImportRunner {
   }) async {
     if (_pending != null) {
       // Overwriting the port/completer would hang the first future
-      // forever and mix up both jobs' messages (A-15).
+      // forever and mix up both jobs' messages.
       return const ImportOutcome.failure('Import already running.');
     }
     final ReceivePort port = ReceivePort();
@@ -55,7 +55,7 @@ class IsolateImportRunner implements DictionaryImportRunner {
       // outcome (crash, kill, out of memory).
       _complete(const ImportOutcome.failure('Import failed.'));
     });
-    // Spawn barrier (A-40): a cancel() issued right after this call wins
+    // Spawn barrier: a cancel() issued right after this call wins
     // before any isolate exists, so nothing can outlive the cancellation.
     await Future<void>.delayed(Duration.zero);
     if (_pending != completer) {

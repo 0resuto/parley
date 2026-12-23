@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-/// Tool name for SPEC 6.4.
+/// Tool name.
 const String updateRulesToolName = 'update_rules';
 
-/// `update_rules` tool definition (SPEC 6.4, verbatim strings).
+/// `update_rules` tool definition (verbatim strings).
 const Map<String, dynamic> updateRulesTool = {
   'type': 'function',
   'function': {
@@ -30,13 +30,13 @@ const String updateRulesOkResult = 'OK: rules updated.';
 /// Tool result when the new content is missing or unparseable.
 const String updateRulesEmptyResult = 'ERROR: content is empty.';
 
-/// Tool result prefix/suffix for over-limit content (SPEC 6.4).
+/// Tool result prefix/suffix for over-limit content.
 String updateRulesTooLongResult(int length, int limit) {
   return 'ERROR: too long ($length > $limit). Shorten it and call again.';
 }
 
-/// Tool result when the tool name is unknown (not in SPEC; keeps the
-/// OpenAI assistant/tool sequence valid).
+/// Tool result when the tool name is unknown (keeps the OpenAI
+/// assistant/tool sequence valid).
 const String updateRulesUnknownToolResult = 'ERROR: unknown tool.';
 
 /// Parsed `update_rules` arguments.
@@ -50,7 +50,7 @@ class UpdateRulesArgs {
 /// Parses `update_rules` `argsJson`.
 ///
 /// Returns null when the JSON is invalid or `content` is missing/not a
-/// string. Callers treat null as empty content (SPEC has no separate
+/// string. Callers treat null as empty content (there is no separate
 /// invalid-JSON result).
 UpdateRulesArgs? tryParseUpdateRulesArgs(String argsJson) {
   try {
@@ -73,7 +73,7 @@ UpdateRulesArgs? tryParseUpdateRulesArgs(String argsJson) {
   }
 }
 
-/// One `rules_updated` event message (SPEC 4.1).
+/// One `rules_updated` event message.
 class RulesUpdatedEvent {
   const RulesUpdatedEvent({
     required this.summary,

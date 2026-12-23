@@ -9,7 +9,7 @@ import 'package:parley/services/llm/llm_dio.dart';
 import 'package:parley/services/settings/secure_key_store.dart';
 import 'package:parley/services/settings/settings_repository.dart';
 
-/// Role of one chat message (SPEC 6.1).
+/// Role of one chat message.
 enum LlmRole {
   system('system'),
   user('user'),
@@ -62,7 +62,7 @@ class LlmMessage {
   }
 }
 
-/// Streaming event (full implementation arrives in task 4.2).
+/// Streaming event.
 sealed class LlmEvent {
   const LlmEvent();
 }
@@ -92,7 +92,7 @@ final class StreamDone extends LlmEvent {
   const StreamDone();
 }
 
-/// OpenAI Chat Completions client (SPEC 6.1, 5.9).
+/// OpenAI Chat Completions client.
 abstract class LlmClient {
   /// Non-streaming completion (temperature defaults to 0.2 for JSON jobs).
   Future<String> complete(
@@ -119,7 +119,7 @@ class _ToolAccum {
 ///
 /// Retries network errors, 429 and 5xx up to 2 times with waits of
 /// 1 s then 3 s, only before the first streamed event. 400/401/403
-/// are never retried (except the one-time tools fallback of SPEC 5.9).
+/// are never retried (except the one-time tools fallback).
 /// Failures never contain the API key.
 class DioLlmClient implements LlmClient {
   DioLlmClient({
@@ -139,13 +139,13 @@ class DioLlmClient implements LlmClient {
   final Dio _dio;
   final Future<void> Function(Duration) _delay;
 
-  /// Overall cap for one non-streaming request (A-12); Dio's receive
+  /// Overall cap for one non-streaming request; Dio's receive
   /// timeout only fires between body chunks.
   final Duration _completeTimeout;
 
   /// Once a tools request gets HTTP 400 mentioning "tool", all further
   /// streaming (and only streaming) requests in this session go
-  /// without tools (SPEC 5.9).
+  /// without tools.
   bool _dropToolsForSession = false;
 
   @override
@@ -182,7 +182,7 @@ class DioLlmClient implements LlmClient {
                 headers: headers,
                 // Plain keeps Dio's JSON transformer out of the way: a
                 // broken 200 body must become InvalidResponseFailure, not
-                // a DioException that looks like a network error (A-18).
+                // a DioException that looks like a network error.
                 responseType: ResponseType.plain,
               ),
             )
@@ -272,7 +272,7 @@ class DioLlmClient implements LlmClient {
             headers: headers,
             responseType: ResponseType.stream,
             // Handle error statuses by hand so the 400-with-tools body
-            // can be inspected for the SPEC 5.9 fallback.
+            // can be inspected for the tools fallback.
             validateStatus: (_) => true,
             receiveDataWhenStatusError: true,
           ),
@@ -355,7 +355,7 @@ class DioLlmClient implements LlmClient {
           allowMalformed: true,
         ).bind(responseBody.stream.cast<List<int>>());
         // SSE state: consecutive `data:` fields of one event are joined
-        // with newlines and dispatched on the blank line (A-21).
+        // with newlines and dispatched on the blank line.
         final List<String> dataLines = <String>[];
         final List<String> pendingTexts = <String>[];
 
@@ -482,14 +482,14 @@ class DioLlmClient implements LlmClient {
 
       // A truncated or filtered reply is not a usable answer: the text
       // that arrived is incomplete, so surface it as an invalid response
-      // (the UI offers Retry) instead of saving it as a full reply (A-16).
+      // (the UI offers Retry) instead of saving it as a full reply.
       if (finishReason == 'length' || finishReason == 'content_filter') {
         throw const InvalidResponseFailure();
       }
 
       // A 200 whose body carries no parseable SSE events (a JSON error
       // body, HTML or an empty stream) must not surface as a silent empty
-      // reply: the user would see nothing at all (A-17).
+      // reply: the user would see nothing at all.
       if (!firstEvent && toolAccum.isEmpty) {
         throw const InvalidResponseFailure();
       }
@@ -517,7 +517,7 @@ class DioLlmClient implements LlmClient {
   ///
   /// Returns the text deltas to yield and the `finish_reason` when the
   /// chunk carries one; tool-call fragments accumulate into [toolAccum]
-  /// by index. Malformed payloads return empty results (A-21).
+  /// by index. Malformed payloads return empty results.
   ({List<String> texts, String? finishReason}) _parseSsePayload(
     String payload,
     Map<int, _ToolAccum> toolAccum,

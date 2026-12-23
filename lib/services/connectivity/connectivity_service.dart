@@ -2,7 +2,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 
 import 'package:parley/core/failures.dart';
 
-/// Network connectivity (SPEC 5.9, background tutor jobs).
+/// Network connectivity (background tutor jobs).
 ///
 /// Online-only actions call [requireOnline] first; it throws
 /// [OfflineFailure] when there is no connection.

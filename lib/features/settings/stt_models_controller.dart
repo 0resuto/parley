@@ -21,7 +21,7 @@ class SttModelsState {
   });
 }
 
-/// Riverpod state for offline model downloads (SPEC 5.10).
+/// Riverpod state for offline model downloads.
 class SttModelsController extends Notifier<SttModelsState> {
   late final SttModelManager _manager;
   StreamSubscription<Map<SttEngineKind, SttModelStatus>>? _subscription;

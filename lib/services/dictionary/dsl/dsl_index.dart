@@ -9,7 +9,7 @@ import 'package:parley/services/dictionary/dsl/dsl_parser.dart';
 /// Number of rows per multi-row INSERT while building the cache.
 const int _rowsPerInsert = 400;
 
-/// Builds the lookup cache for a `.dsl` dictionary (SPEC 5.12).
+/// Builds the lookup cache for a `.dsl` dictionary.
 ///
 /// The cache is a small SQLite file (`entry(text_key, translation,
 /// transcription)`); the first card of a headword wins. Returns the number

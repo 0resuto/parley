@@ -6,7 +6,7 @@ import 'settings_section.dart';
 import 'package:parley/services/documents/document_store.dart';
 import 'document_screen.dart';
 
-/// Tutor settings: new-word density plus Rules and Notes entries (SPEC 5.10).
+/// Tutor settings: new-word density plus Rules and Notes entries.
 class TutorSection extends ConsumerStatefulWidget {
   const TutorSection({super.key});
 

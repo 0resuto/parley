@@ -5,7 +5,7 @@ import 'package:parley/data/repositories/chat_repository.dart';
 import 'package:parley/services/connectivity/connectivity_service.dart';
 import 'package:parley/services/tutor/notes_updater.dart';
 
-/// Schedules background notes updates (PLAN 7.4, SPEC 5.6).
+/// Schedules background notes updates.
 ///
 /// Triggers:
 /// - after each assistant reply when global unprocessed user messages ≥ 8,
@@ -71,7 +71,7 @@ class TutorScheduler {
     }
   }
 
-  /// Checked after each assistant reply (SPEC 5.6). Never throws.
+  /// Checked after each assistant reply. Never throws.
   Future<void> onAssistantReplyDone() async {
     try {
       final int count = await _chats.unprocessedUserCount();
@@ -86,7 +86,7 @@ class TutorScheduler {
     }
   }
 
-  /// Called when the app goes to the background (SPEC 5.6). Never throws.
+  /// Called when the app goes to the background. Never throws.
   Future<void> onAppPaused() async {
     try {
       await run();
@@ -97,7 +97,7 @@ class TutorScheduler {
     }
   }
 
-  /// Called when the user leaves a conversation (SPEC 5.6). Never throws.
+  /// Called when the user leaves a conversation. Never throws.
   Future<void> onConversationLeft() async {
     try {
       final int count = await _chats.unprocessedUserCount();
@@ -112,7 +112,7 @@ class TutorScheduler {
     }
   }
 
-  /// Called when the user starts a new conversation (SPEC 5.6). Never throws.
+  /// Called when the user starts a new conversation. Never throws.
   Future<void> onNewConversation() async {
     try {
       final int count = await _chats.unprocessedUserCount();

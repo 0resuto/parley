@@ -9,7 +9,7 @@ abstract class DictReader {
   /// Reads [size] bytes starting at [offset] of the uncompressed body.
   ///
   /// Throws [StarDictFormatException] when the body is truncated and fewer
-  /// than [size] bytes are available (A-48).
+  /// than [size] bytes are available.
   Future<Uint8List> read(int offset, int size);
 
   Future<void> close();
@@ -31,7 +31,7 @@ class PlainDictReader implements DictReader {
     final Uint8List data = await handle.read(size);
     if (data.length != size) {
       // A short read means the body is truncated; parsing the partial
-      // bytes would surface a cut-off translation (A-48).
+      // bytes would surface a cut-off translation.
       throw const StarDictFormatException('The .dict file is truncated.');
     }
     return data;
@@ -181,8 +181,8 @@ class DictZipReader implements DictReader {
       final int inChunk = position - index * _chunkLength;
       final int take = math.min(remaining, chunk.length - inChunk);
       if (take <= 0) {
-        // The decompressed chunk is shorter than the chunk table promises
-        // (A-48): a short read must not parse as a valid entry.
+        // The decompressed chunk is shorter than the chunk table promises:
+        // a short read must not parse as a valid entry.
         throw const StarDictFormatException('The .dict.dz file is truncated.');
       }
       output.add(chunk.sublist(inChunk, inChunk + take));

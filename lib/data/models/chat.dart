@@ -1,4 +1,4 @@
-/// Chat conversations and messages (SPEC 4.1, 5.3).
+/// Chat conversations and messages.
 ///
 /// Hand-written models mirroring the `conversations` and `messages` tables.
 /// [ChatRole.event] messages store JSON, are shown as chips and are never
@@ -31,7 +31,7 @@ enum ChatRole {
   }
 }
 
-/// One chat conversation (SPEC 4.1, 5.3).
+/// One chat conversation.
 class Conversation {
   const Conversation({
     required this.id,
@@ -76,7 +76,7 @@ class Conversation {
   int get hashCode => Object.hash(id, title, createdAt, updatedAt);
 }
 
-/// One chat message (SPEC 4.1).
+/// One chat message.
 class ChatMessage {
   const ChatMessage({
     required this.id,

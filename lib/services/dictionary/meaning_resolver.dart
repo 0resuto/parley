@@ -6,15 +6,14 @@ import 'package:parley/services/llm/llm_client.dart';
 import 'package:parley/services/settings/settings_repository.dart';
 import 'package:parley/services/translation/translation.dart';
 
-/// Resolves a word's meaning at display time (PLAN 19.1, SPEC 5.12).
+/// Resolves a word's meaning at display time.
 ///
 /// Units store no translations; every surface asks the current sources:
 /// the enabled user dictionaries for the configured meaning language
 /// (highest priority wins), then the bundled English-Russian dictionary
 /// when that language matches (offline, instant), then the LLM when the
 /// device is online and configured. A session cache avoids duplicate LLM
-/// calls; the LLM answer is requested in the configured meaning language
-/// (PLAN 19.2).
+/// calls; the LLM answer is requested in the configured meaning language.
 class MeaningResolver {
   MeaningResolver({
     required DictionaryService dictionary,
@@ -63,7 +62,7 @@ class MeaningResolver {
     }
   }
 
-  /// Meaning from the local sources (SPEC 5.12), or null.
+  /// Meaning from the local sources, or null.
   Future<String?> dictionaryMeaning(String textKey) async {
     final DictionaryEntry? entry = await dictionaryEntry(textKey);
     final String? translation = entry?.translation;

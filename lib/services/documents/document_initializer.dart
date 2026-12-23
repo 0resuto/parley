@@ -19,7 +19,7 @@ class AssetTemplateLoader implements TemplateLoader {
   }
 }
 
-/// Copies bundled templates into the store on first launch (SPEC 4.4).
+/// Copies bundled templates into the store on first launch.
 ///
 /// Each kind is copied only when the store currently reads empty;
 /// existing (non-empty) files are never overwritten.

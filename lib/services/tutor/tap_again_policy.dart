@@ -10,7 +10,7 @@ import 'package:parley/features/dictionary/dictionary_providers.dart';
 import 'package:parley/services/srs/review_service.dart';
 import 'package:parley/services/srs/srs_service.dart';
 
-/// Tap-as-Again policy (PLAN 7.2, SPEC 5.5).
+/// Tap-as-Again policy.
 ///
 /// When the word popup opens on a non-Known dictionary unit, the open
 /// counts as a `tap` review with rating [Rating.again], at most once per

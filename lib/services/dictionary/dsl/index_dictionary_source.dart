@@ -6,7 +6,7 @@ import 'package:drift/native.dart';
 import 'package:parley/data/models/unit.dart';
 import 'package:parley/services/dictionary/dictionary_service.dart';
 
-/// Reads a dictionary kept in our own `entry` index schema (SPEC 5.12).
+/// Reads a dictionary kept in our own `entry` index schema.
 ///
 /// Used for DSL dictionaries, whose lookup cache materializes the text;
 /// StarDict dictionaries keep offsets into their original body instead.
@@ -51,7 +51,7 @@ class IndexDictionarySource implements DictionaryService {
       Object error,
       StackTrace stack,
     ) {
-      // Do not cache a failed open (A-45): a transient problem (a file
+      // Do not cache a failed open: a transient problem (a file
       // still being transferred, a lock) must not kill the dictionary
       // until dispose.
       _opening = null;

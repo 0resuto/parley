@@ -15,7 +15,7 @@ import 'package:parley/services/settings/settings_repository.dart';
 import 'package:parley/services/srs/review_service.dart';
 import 'package:parley/services/srs/srs_service.dart';
 
-/// System prompt for the word judge (SPEC 6.5, verbatim).
+/// System prompt for the word judge (verbatim).
 const String wordJudgeSystemPrompt =
     'You judge how an English learner handled specific vocabulary in a conversation. '
     'Output ONLY JSON: {"ratings":[{"text":"<word exactly as in WORDS>","rating":"again|hard|good|easy","reason":"<short>"}]}.\n'
@@ -27,7 +27,7 @@ const String wordJudgeSystemPrompt =
     'good = the user clearly understood it (replied appropriately) or used it correctly.\n'
     'easy = the user used it correctly and effortlessly on their own initiative.';
 
-/// Builds the non-streaming word-judge request (SPEC 6.5).
+/// Builds the non-streaming word-judge request.
 ///
 /// [words] are candidate unit texts, [window] are the last
 /// [wordJudgeMessageWindow] user/assistant messages in order.
@@ -86,7 +86,7 @@ Rating _judgeRatingToRating(JudgeRating rating) {
   }
 }
 
-/// Background word judge (PLAN 7.1, SPEC 5.6, 6.5).
+/// Background word judge.
 ///
 /// After each completed assistant reply: finds non-Known dictionary
 /// units in the last [wordJudgeMessageWindow] messages, asks the LLM

@@ -100,7 +100,7 @@ Float32List pcm16ToFloat32(Uint8List bytes) {
   return samples;
 }
 
-/// Offline recognition through sherpa-onnx (SPEC 5.8).
+/// Offline recognition through sherpa-onnx.
 ///
 /// The model is loaded by [initialize] (called ahead of time when possible) or
 /// lazily on the first start, then kept in memory. Recording is buffered in

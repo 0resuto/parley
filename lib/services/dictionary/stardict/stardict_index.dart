@@ -125,7 +125,7 @@ Stream<T> _parseRecords<T>(
 const int _rowsPerInsert = 400;
 
 /// Builds the per-dictionary lookup cache (`index.sqlite`) from `.idx`
-/// (and `.syn`) files (SPEC 5.12).
+/// (and `.syn`) files.
 ///
 /// The cache maps the normalized word to the entry location in the body;
 /// the original files stay untouched. Duplicate keys keep the first

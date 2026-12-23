@@ -1,6 +1,6 @@
 import 'package:parley/services/dictionary/dictionary_service.dart';
 
-/// Priority-ordered lookups over the user's imported dictionaries (SPEC 5.12).
+/// Priority-ordered lookups over the user's imported dictionaries.
 ///
 /// The meaning resolver consults user dictionaries before the bundled one.
 abstract class UserDictionaryLookup {

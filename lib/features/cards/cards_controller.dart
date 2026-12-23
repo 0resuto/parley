@@ -19,7 +19,7 @@ class CardsUndo {
   final int reviewId;
 }
 
-/// Cards queue state (PLAN 3.1, PLAN 19.1).
+/// Cards queue state.
 ///
 /// [queue] is non-Known units with `due <= now`, oldest due first.
 /// [current] is the first queue item (or null when empty).
@@ -27,7 +27,7 @@ class CardsUndo {
 /// sources (null until resolved); cards show the English word first and
 /// reveal this meaning.
 /// [error] is non-null when the queue could not be loaded or an action
-/// failed; the screen shows it with a Retry button (PLAN 9.1).
+/// failed; the screen shows it with a Retry button.
 /// [busy] is true while a rating or mark-known action is in flight; the
 /// screen disables the actions until it finishes.
 class CardsState {
@@ -115,7 +115,7 @@ final reviewServiceProvider = Provider<ReviewService>((ref) {
   );
 });
 
-/// Cards queue controller (PLAN 3.1, SPEC 5.2).
+/// Cards queue controller.
 ///
 /// Call [refresh] after creation (the cards screen does this on init).
 /// [reveal] shows the answer and resolves the meaning. [rate] reviews
@@ -131,7 +131,7 @@ class CardsController extends Notifier<CardsState> {
   /// Re-reads the due queue from the repository.
   ///
   /// Failures leave an [CardsState.error] message with a Retry button
-  /// instead of hanging on the spinner (PLAN 9.1).
+  /// instead of hanging on the spinner.
   Future<void> refresh({CardsUndo? undo, bool clearUndo = false}) async {
     final UnitRepository units = ref.read(unitRepositoryProvider);
     final Clock clock = ref.read(clockProvider);
@@ -182,7 +182,7 @@ class CardsController extends Notifier<CardsState> {
   /// Shows the answer side of the current card.
   ///
   /// The meaning is resolved live (bundle first, then the LLM when online);
-  /// the back side shows a spinner until it lands (PLAN 19.1).
+  /// the back side shows a spinner until it lands.
   Future<void> reveal() async {
     final Unit? current = state.current;
     if (current == null || state.isLoading || state.revealed) {
@@ -206,9 +206,9 @@ class CardsController extends Notifier<CardsState> {
   /// Rates the current card and moves to the next one.
   ///
   /// Ignored while the answer is still resolving (the meaning must be shown
-  /// first, SPEC 5.2) and while another action is in flight.
-  /// Failures are exposed as [CardsState.error] instead of throwing
-  /// (PLAN 9.1); the screen shows a Retry button.
+  /// first) and while another action is in flight.
+  /// Failures are exposed as [CardsState.error] instead of throwing; the
+  /// screen shows a Retry button.
   Future<void> rate(Rating rating) async {
     final Unit? current = state.current;
     if (current == null || state.resolving || state.busy) {
@@ -266,7 +266,7 @@ class CardsController extends Notifier<CardsState> {
   /// Marks the current card as known and moves to the next one.
   ///
   /// Ignored while another action is in flight. Failures are exposed as
-  /// [CardsState.error] instead of throwing (PLAN 9.1).
+  /// [CardsState.error] instead of throwing.
   Future<void> markKnown() async {
     final Unit? current = state.current;
     if (current == null || state.busy) {

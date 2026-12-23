@@ -9,13 +9,13 @@ import 'package:parley/services/documents/document_store.dart';
 import 'package:parley/services/llm/llm_client.dart';
 import 'package:parley/services/settings/settings_repository.dart';
 
-/// Target length for the notes document: 80 % of [notesLimit] (SPEC 6.6).
+/// Target length for the notes document: 80 % of [notesLimit].
 int get notesTargetLength => (notesLimit * notesTargetRatio).round();
 
-/// Shortening retry budget: 60 % of [notesLimit] (SPEC 6.6).
+/// Shortening retry budget: 60 % of [notesLimit].
 int get notesRetryLength => (notesLimit * notesRetryRatio).round();
 
-/// Formats [today] as `YYYY-MM-DD` in UTC (SPEC 6.2, 6.6).
+/// Formats [today] as `YYYY-MM-DD` in UTC.
 String formatNotesDate(DateTime today) {
   final DateTime utc = today.toUtc();
   final String month = utc.month.toString().padLeft(2, '0');
@@ -23,7 +23,7 @@ String formatNotesDate(DateTime today) {
   return '${utc.year}-$month-$day';
 }
 
-/// Builds the notes-updater system prompt exactly per SPEC 6.6.
+/// Builds the notes-updater system prompt verbatim.
 ///
 /// `{date}` is today (`YYYY-MM-DD` from [today]) and `{target}` is
 /// 80 % of the notes limit.
@@ -51,7 +51,7 @@ String buildNotesSystemPrompt({required DateTime today}) {
       'The whole document MUST stay under $target characters.';
 }
 
-/// Formats one excerpt as `user: ...` / `assistant: ...` lines (SPEC 6.6).
+/// Formats one excerpt as `user: ...` / `assistant: ...` lines.
 String buildNotesExcerpt(List<ChatMessage> excerpt) {
   return [
     for (final ChatMessage message in excerpt)
@@ -59,7 +59,7 @@ String buildNotesExcerpt(List<ChatMessage> excerpt) {
   ].join('\n');
 }
 
-/// Builds the non-streaming notes-updater request (SPEC 6.6).
+/// Builds the non-streaming notes-updater request.
 ///
 /// [currentNotes] is the current `notes.md` text, [excerpt] are the
 /// unprocessed user/assistant messages in order.
@@ -83,12 +83,12 @@ List<LlmMessage> buildNotesMessages({
 
 /// Shortening retry line appended when the first result is too long.
 ///
-/// SPEC 6.6: `Too long. Shorten to under {60 % of the limit} characters.`
+/// `Too long. Shorten to under {60 % of the limit} characters.`
 String notesShortenRetryLine() {
   return 'Too long. Shorten to under $notesRetryLength characters.';
 }
 
-/// Validates a candidate notes document (SPEC 6.6).
+/// Validates a candidate notes document.
 ///
 /// Valid means: non-empty, contains all four `##` headings,
 /// length at most [limit], and no ``` code fences.
@@ -116,7 +116,7 @@ bool isValidNotesDocument(String text, {int limit = notesLimit}) {
   return true;
 }
 
-/// Background notes updater (PLAN 7.3, SPEC 5.6, 6.6).
+/// Background notes updater.
 ///
 /// Collects unprocessed user/assistant messages (oldest first, at most
 /// [notesMaxMessagesPerCall] per call), asks the LLM once for the full
@@ -225,7 +225,7 @@ class NotesUpdater {
   ///
   /// Skips the write when notes changed since [base] was read (a manual
   /// edit landed while the LLM was answering): the chunk stays
-  /// unprocessed and is picked up at the next trigger (A-26).
+  /// unprocessed and is picked up at the next trigger.
   Future<bool> _commit(
     List<ChatMessage> chunk,
     String text, {

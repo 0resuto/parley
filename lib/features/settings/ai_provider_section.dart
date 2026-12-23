@@ -6,7 +6,7 @@ import 'package:parley/services/llm/llm_client.dart';
 import 'settings_providers.dart';
 import 'settings_section.dart';
 
-/// AI provider settings (SPEC 5.10).
+/// AI provider settings.
 ///
 /// Base URL, API key (obscured, in secure storage), model free text,
 /// and a Test connection button. Shows the hint that only OpenAI-format

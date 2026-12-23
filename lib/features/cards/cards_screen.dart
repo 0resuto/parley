@@ -6,7 +6,7 @@ import 'package:parley/data/models/unit.dart';
 import 'cards_controller.dart';
 import 'cards_study_card.dart';
 
-/// Flashcards queue per SPEC 5.2.
+/// Flashcards queue.
 ///
 /// Shows the remaining count, the current card (English word on the front,
 /// the meaning resolved live on the back), a `Show answer` button, then the

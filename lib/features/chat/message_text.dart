@@ -9,7 +9,7 @@ import 'tokenizer.dart';
 typedef WordTapCallback =
     void Function(String surface, String key, String sentence);
 
-/// Renders a chat message with tappable words (SPEC 5.4, PLAN 6.5).
+/// Renders a chat message with tappable words.
 ///
 /// Markers are stripped; dictionary units (not Known) get a thin solid
 /// primary underline, every word outside the dictionary gets a thin solid

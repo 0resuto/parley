@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:parley/features/settings/settings_providers.dart';
 import 'package:parley/services/tts/tts_service.dart';
 
-/// Playback state for chat assistant messages (SPEC 5.8, PLAN 8.2).
+/// Playback state for chat assistant messages.
 class MessageSpeechState {
   const MessageSpeechState({this.playingId});
 
@@ -15,7 +15,7 @@ class MessageSpeechState {
   bool get isPlaying => playingId != null;
 }
 
-/// Controls Play/Stop for assistant messages (SPEC 5.8, PLAN 8.2).
+/// Controls Play/Stop for assistant messages.
 ///
 /// One playback at a time: starting another message speaks the new text
 /// ([TtsService.speak] stops the current engine playback first) and moves
@@ -92,7 +92,7 @@ class MessageSpeechController extends Notifier<MessageSpeechState> {
     }
   }
 
-  /// Plays [rawText] when the auto-play setting is on (SPEC 5.8, 5.10).
+  /// Plays [rawText] when the auto-play setting is on.
   ///
   /// Called once after a completed assistant reply. Empty text never plays.
   Future<void> maybeAutoPlay(int id, String rawText) async {

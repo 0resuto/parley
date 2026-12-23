@@ -1,7 +1,7 @@
 import 'package:parley/core/clock.dart';
 import 'package:parley/core/constants.dart';
 
-/// Tutor documents (SPEC 4.4): rules and notes.
+/// Tutor documents: rules and notes.
 enum DocumentKind {
   /// Tutor rules, edited only by the user.
   rules,
@@ -9,7 +9,7 @@ enum DocumentKind {
   /// Tutor memory, updated automatically.
   notes;
 
-  /// File name under the app documents dir (SPEC 4.4).
+  /// File name under the app documents dir.
   String get fileName {
     switch (this) {
       case DocumentKind.rules:
@@ -50,7 +50,7 @@ class DocumentVersion {
   /// Short single-line preview for history lists.
   String get preview {
     final String single = text.replaceAll('\n', ' ').trim();
-    // (A-56) count and cut on runes so a surrogate pair is never split.
+    // Count and cut on runes so a surrogate pair is never split.
     final Runes runes = single.runes;
     if (runes.length <= 120) {
       return single;
@@ -77,7 +77,7 @@ abstract class DocumentStore {
   /// Throws [ArgumentError] when the version does not exist.
   Future<void> restore(DocumentKind kind, String versionId);
 
-  /// Character limit for the document (SPEC 4.4).
+  /// Character limit for the document.
   int limitFor(DocumentKind kind);
 }
 

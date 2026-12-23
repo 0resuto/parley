@@ -12,7 +12,7 @@ import 'dictionary_edit_screen.dart';
 import 'dictionary_providers.dart';
 import 'dictionary_word_card.dart';
 
-/// Dictionary list per SPEC 5.1.
+/// Dictionary list.
 ///
 /// Search + status chips filter through [UnitRepository.watchAll]. Rows show
 /// the word, its resolved meaning, a colored status chip and the relative due
@@ -38,10 +38,10 @@ class _DictionaryScreenState extends ConsumerState<DictionaryScreen> {
   String _query = '';
   UnitStatus? _filter;
 
-  /// Refreshes the relative due labels while the screen stays open (A-50).
+  /// Refreshes the relative due labels while the screen stays open.
   Timer? _ticker;
 
-  /// Bumped by Retry to resubscribe after a stream error (A-50).
+  /// Bumped by Retry to resubscribe after a stream error.
   int _reload = 0;
 
   @override
@@ -140,7 +140,7 @@ class _DictionaryScreenState extends ConsumerState<DictionaryScreen> {
           ),
           Expanded(
             child: StreamBuilder<({List<Unit> units, int total})>(
-              // A new key forces a fresh subscription after Retry (A-50).
+              // A new key forces a fresh subscription after Retry.
               key: ValueKey<int>(_reload),
               stream: repo.watchAllWithTotal(
                 status: _filter,

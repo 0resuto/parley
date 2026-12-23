@@ -1,4 +1,4 @@
-/// Metadata from a StarDict `.ifo` file (SPEC 5.12).
+/// Metadata from a StarDict `.ifo` file.
 class StarDictMetadata {
   const StarDictMetadata({
     required this.bookName,
@@ -48,7 +48,7 @@ StarDictMetadata parseStarDictIfo(String content) {
       continue;
     }
     // Keys are matched case-insensitively: some writers emit `WordCount`
-    // or `BookName` (A-43).
+    // or `BookName`.
     values[line.substring(0, separator).trim().toLowerCase()] = line
         .substring(separator + 1)
         .trim();

@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-/// Root directory of the imported dictionary files (SPEC 5.12).
+/// Root directory of the imported dictionary files.
 ///
 /// Behind an interface so tests can point at a temporary directory.
 abstract class DictionaryFileStore {

@@ -204,7 +204,7 @@ void _extractModelArchive(
   }
 }
 
-/// Downloads, verifies and unpacks offline models (SPEC 5.10).
+/// Downloads, verifies and unpacks offline models.
 ///
 /// Only one download runs at a time. Archives are downloaded to
 /// `<support>/stt/<engine>.tar.bz2`, verified against the manifest SHA-256,

@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 
 import 'settings_section.dart';
 
-/// About section (SPEC 5.10): app version.
+/// About section: app version.
 ///
 /// Version matches `pubspec.yaml` (0.3.0). No `package_info` dependency
-/// is allowed by SPEC 3.1, so the version is a plain constant.
+/// is allowed, so the version is a plain constant.
 class AboutSection extends StatelessWidget {
   const AboutSection({super.key});
 
-  // (A-63) Kept in sync with `version:` in pubspec.yaml by a test.
+  // Kept in sync with `version:` in pubspec.yaml by a test.
   static const String appVersion = '0.4.0';
 
   @override

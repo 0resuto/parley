@@ -31,7 +31,7 @@ class DictionaryImportSummary {
   final int wordCount;
 }
 
-/// Import seam (SPEC 5.12); widget tests fake this.
+/// Import seam; widget tests fake this.
 abstract class DictionaryImporter {
   /// Validates and stores the dictionary described by [paths].
   ///
@@ -49,7 +49,7 @@ abstract class DictionaryImporter {
   void cancelImport();
 }
 
-/// Orchestrates dictionary imports (SPEC 5.12).
+/// Orchestrates dictionary imports.
 ///
 /// The file work runs in a background isolate (via [DictionaryImportRunner]);
 /// this class prepares the destination directory, stores the metadata and

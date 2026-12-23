@@ -11,7 +11,7 @@ import 'package:parley/services/dictionary/stardict/dict_reader.dart';
 import 'package:parley/services/dictionary/stardict/stardict_entry.dart';
 import 'package:parley/services/dictionary/stardict/stardict_metadata.dart';
 
-/// Reads one dictionary kept as StarDict files (SPEC 5.12).
+/// Reads one dictionary kept as StarDict files.
 ///
 /// Lookups go through the per-dictionary `index.sqlite` cache and read a
 /// single entry from the body (`.dict` or dictzip `.dict.dz`), so the
@@ -65,7 +65,7 @@ class StarDictSource implements DictionaryService {
       Object error,
       StackTrace stack,
     ) {
-      // Do not cache a failed open (A-45): a transient problem (a file
+      // Do not cache a failed open: a transient problem (a file
       // still being transferred, a lock) must not kill the dictionary
       // until dispose.
       _opening = null;

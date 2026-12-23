@@ -10,7 +10,7 @@ import 'package:parley/services/dictionary/import/import_worker.dart';
 import 'settings_providers.dart';
 import 'settings_section.dart';
 
-/// Settings -> Dictionaries (SPEC 5.12).
+/// Settings -> Dictionaries.
 ///
 /// Lists the bundled dictionary (fixed, lowest priority) and the imported
 /// StarDict dictionaries, highest priority first, and enables, reorders or
@@ -25,7 +25,7 @@ class DictionariesSection extends ConsumerStatefulWidget {
 }
 
 class _DictionariesSectionState extends ConsumerState<DictionariesSection> {
-  /// Guards the import from a second start (A-15).
+  /// Guards the import from a second start.
   bool _importing = false;
 
   /// True only while the import job runs; drives the progress row (the
@@ -33,11 +33,11 @@ class _DictionariesSectionState extends ConsumerState<DictionariesSection> {
   bool _working = false;
   DictionaryImportProgress? _progress;
 
-  /// Invalidates progress callbacks of a finished import (A-49): a late
+  /// Invalidates progress callbacks of a finished import: a late
   /// callback must not overwrite the next import's progress.
   int _importToken = 0;
 
-  /// True while a switch or reorder write is in flight (A-49); the
+  /// True while a switch or reorder write is in flight; the
   /// controls are disabled so taps cannot interleave.
   bool _updating = false;
   final TextEditingController _languageController = TextEditingController();
@@ -54,7 +54,7 @@ class _DictionariesSectionState extends ConsumerState<DictionariesSection> {
     }
     final int token = _importToken;
     // Busy is set before the picker so a double tap cannot open two
-    // pickers or two language dialogs (A-15).
+    // pickers or two language dialogs.
     setState(() {
       _importing = true;
       _progress = null;
@@ -85,7 +85,7 @@ class _DictionariesSectionState extends ConsumerState<DictionariesSection> {
                   targetLang: language,
                   onProgress: (DictionaryImportProgress progress) {
                     // A straggler from a previous import must not touch
-                    // the current one (A-49).
+                    // the current one.
                     if (mounted && token == _importToken) {
                       setState(() {
                         _progress = progress;
@@ -103,7 +103,7 @@ class _DictionariesSectionState extends ConsumerState<DictionariesSection> {
         }
       }
     } finally {
-      // Anything still in flight belongs to this finished import (A-49).
+      // Anything still in flight belongs to this finished import.
       _importToken++;
       if (mounted) {
         setState(() {
@@ -331,7 +331,7 @@ class _DictionariesSectionState extends ConsumerState<DictionariesSection> {
           },
         ),
         // The bundled dictionary has the lowest priority, so it is listed
-        // after the user dictionaries (A-67).
+        // after the user dictionaries.
         ListTile(
           key: const Key('bundledDictionaryTile'),
           title: const Text('Bundled English-Russian'),

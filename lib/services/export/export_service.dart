@@ -10,12 +10,12 @@ import 'package:parley/services/documents/document_store.dart';
 import 'package:parley/services/srs/review_service.dart';
 import 'package:parley/services/srs/srs_service.dart';
 
-/// Export envelope marker (SPEC 4.5).
+/// Export envelope marker.
 const String exportFormat = 'parley-export';
 
-/// Export envelope version (SPEC 4.5).
+/// Export envelope version.
 ///
-/// v2 dropped `translation_ru` (meanings resolve live, PLAN 19.1); import
+/// v2 dropped `translation_ru` (meanings resolve live); import
 /// still accepts v1 files and ignores their translations.
 const int exportVersion = 2;
 
@@ -29,7 +29,7 @@ class ExportFormatException implements Exception {
   String toString() => 'ExportFormatException: $message';
 }
 
-/// Import options from the import dialog (SPEC 4.5).
+/// Import options from the import dialog.
 class ImportOptions {
   const ImportOptions({
     this.overwriteExisting = false,
@@ -43,7 +43,7 @@ class ImportOptions {
   final bool replaceDocs;
 }
 
-/// Import outcome shown in the summary dialog (SPEC 4.5).
+/// Import outcome shown in the summary dialog.
 class ImportSummary {
   const ImportSummary({
     required this.added,
@@ -73,7 +73,7 @@ class ImportSummary {
   }
 }
 
-/// JSON export and import, format v2 (SPEC 4.5).
+/// JSON export and import, format v2.
 ///
 /// Units merge by `text_key`. Reviews link to units by unit text and are
 /// appended unless an identical review already exists. Rules/notes are
@@ -95,7 +95,7 @@ class ExportService {
   final DocumentStore _documents;
   final Clock _clock;
 
-  /// Export file name: `parley-export-YYYYMMDD.json` (SPEC 4.5).
+  /// Export file name: `parley-export-YYYYMMDD.json`.
   String exportFileName(DateTime now) {
     final DateTime utc = now.toUtc();
     String two(int value) => value.toString().padLeft(2, '0');

@@ -6,7 +6,7 @@ import 'package:parley/core/ui/state_views.dart';
 import 'package:parley/data/models/chat.dart';
 import 'package:parley/data/repositories/chat_repository.dart';
 
-/// Conversation history list per SPEC 5.3 (PLAN 6.7).
+/// Conversation history list.
 ///
 /// Shows conversations sorted by `updated_at` (newest first, via
 /// [ChatRepository.listConversations]). Tapping a row pops the screen with
@@ -29,7 +29,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
 
   /// Bumped on every reload: a row restored after a failed swipe-delete
   /// gets fresh Dismissible keys, because a dismissed Dismissible may not
-  /// stay in the tree with the same key (A-30).
+  /// stay in the tree with the same key.
   int _listRevision = 0;
 
   @override
@@ -138,7 +138,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
         const SnackBar(content: Text('Could not delete the conversation.')),
       );
       // A swipe already removed the row from the tree; reload so the
-      // still-existing conversation reappears (A-30).
+      // still-existing conversation reappears.
       await _load();
       return;
     }

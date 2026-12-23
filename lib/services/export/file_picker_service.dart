@@ -38,7 +38,7 @@ abstract class FilePickerService {
   Future<List<String>?> pickDictionaryFiles();
 }
 
-/// Extensions accepted by the dictionary picker (SPEC 5.12): the files of
+/// Extensions accepted by the dictionary picker: the files of
 /// one StarDict dictionary, a single `.zip` archive with them, or a `.dsl`.
 const List<String> _dictionaryExtensions = [
   'ifo',
@@ -54,7 +54,7 @@ const List<String> _dictionaryExtensions = [
 class SystemFilePickerService implements FilePickerService {
   @override
   Future<PickedJsonFile?> pickJsonFile() async {
-    // (A-60) pickFile() is the single-file API; pickFiles() is multi-select.
+    // pickFile() is the single-file API; pickFiles() is multi-select.
     final PlatformFile? file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: const ['json'],
@@ -68,7 +68,7 @@ class SystemFilePickerService implements FilePickerService {
 
   @override
   Future<PickedCsvFile?> pickCsvFile() async {
-    // (A-60) pickFile() is the single-file API; pickFiles() is multi-select.
+    // pickFile() is the single-file API; pickFiles() is multi-select.
     final PlatformFile? file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: const ['csv'],
@@ -97,7 +97,6 @@ class SystemFilePickerService implements FilePickerService {
   }
 }
 
-// (A-61)
 /// Reads [path] as text, trying UTF-8 first and falling back to Windows-1251
 /// for files exported with a legacy Russian encoding.
 Future<String> _readTextFile(String path) async {

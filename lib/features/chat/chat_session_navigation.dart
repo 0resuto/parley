@@ -52,12 +52,12 @@ mixin ChatSessionNavigation<T extends ConsumerStatefulWidget>
   void scrollToBottom({bool jump = false});
 
   /// Keeps the current conversation's controller alive while the screen
-  /// switches between conversations (the controller is auto-disposed,
-  /// A-31). Closed on switch and in [disposeSession].
+  /// switches between conversations (the controller is auto-disposed).
+  /// Closed on switch and in [disposeSession].
   ProviderSubscription<ChatState>? _chatSubscription;
 
   /// Monotonic token: only the newest conversation switch or creation may
-  /// apply its result, so a slower earlier one cannot win (A-35).
+  /// apply its result, so a slower earlier one cannot win.
   int _switchToken = 0;
 
   /// Releases the controller subscription; call from the host's dispose.
@@ -72,7 +72,7 @@ mixin ChatSessionNavigation<T extends ConsumerStatefulWidget>
     _chatSubscription = ref.listenManual(chatControllerProvider(id), (_, _) {});
   }
 
-  /// Best-effort scheduler trigger when leaving a conversation (7.4).
+  /// Best-effort scheduler trigger when leaving a conversation.
   void _notifyConversationLeft() {
     try {
       unawaited(ref.read(tutorSchedulerProvider).onConversationLeft());
@@ -81,7 +81,7 @@ mixin ChatSessionNavigation<T extends ConsumerStatefulWidget>
     }
   }
 
-  /// Best-effort scheduler trigger when starting a new chat (7.4).
+  /// Best-effort scheduler trigger when starting a new chat.
   void _notifyNewConversation() {
     try {
       unawaited(ref.read(tutorSchedulerProvider).onNewConversation());
@@ -205,7 +205,7 @@ mixin ChatSessionNavigation<T extends ConsumerStatefulWidget>
       final ChatState current = ref.read(chatControllerProvider(currentId));
       // An empty conversation is already a new chat: keep it (and the
       // draft) instead of stacking duplicate empty rows in history
-      // (PLAN 21.1). The token bump above still cancels an in-flight
+      // The token bump above still cancels an in-flight
       // slower switch.
       if (current.messages.isEmpty &&
           !current.isStreaming &&

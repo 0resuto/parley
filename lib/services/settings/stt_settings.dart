@@ -2,7 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:parley/services/stt/stt_engine.dart';
 
-/// Voice-input settings (SPEC 5.8, 5.10).
+/// Voice-input settings.
 ///
 /// Kept separate from [SettingsRepository] so the text-to-speech and tutor
 /// settings do not grow with every speech-engine option.
