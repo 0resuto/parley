@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build assets/dictionary/en_ru.sqlite3 from the kaikki.org English JSONL dump.
+"""Build assets/dictionary/en_ru.sqlite3.gz from the kaikki.org English JSONL dump.
 
 Source data: https://kaikki.org/dictionary/English/ (Wiktextract extraction of
 English Wiktionary, CC BY-SA). The app ships a compact derivative: per headword
@@ -22,16 +22,22 @@ in the popup are curated in tool/dictionary_overrides.json and merged over the
 data.
 
 Usage:
-    python tool/build_dictionary.py <kaikki-english.jsonl> [output.sqlite3]
+    python tool/build_dictionary.py <kaikki-english.jsonl> [output.sqlite3.gz]
 
-The default output path is assets/dictionary/en_ru.sqlite3. After rebuilding,
-bump dictionaryAssetVersion in lib/services/dictionary/dictionary_initializer.dart
-so installed apps replace their stale copy.
+The default output path is assets/dictionary/en_ru.sqlite3.gz: a deterministic
+gzip (level 9, mtime 0) of the SQLite database, which the app unpacks on first
+launch. After rebuilding, bump dictionaryAssetVersion in
+lib/services/dictionary/dictionary_initializer.dart so installed apps replace
+their stale copy.
 """
+import gzip
 import json
+import os
 import re
 import sqlite3
 import sys
+import tempfile
+from contextlib import closing
 from pathlib import Path
 
 WORD_RE = re.compile(r"[A-Za-z][A-Za-z'\u2019\- ]*$")
@@ -226,93 +232,92 @@ def entry_lemma(entry: dict) -> str:
     return ""
 
 
-def build(src_path: Path, out_path: Path, overrides: dict[str, str]) -> None:
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out = sqlite3.connect(out_path)
-    out.execute("PRAGMA journal_mode=OFF")
-    out.execute(
-        "CREATE TABLE entry (text_key TEXT PRIMARY KEY, translation TEXT NOT NULL)"
-    )
+def build(src_path: Path, db_path: Path, overrides: dict[str, str]) -> None:
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(db_path)) as out:
+        out.execute("PRAGMA journal_mode=OFF")
+        out.execute(
+            "CREATE TABLE entry (text_key TEXT PRIMARY KEY, translation TEXT NOT NULL)"
+        )
 
-    best: dict[str, list[str]] = {}
-    fallback: dict[str, list[str]] = {}
-    forms: dict[str, str] = {}
-    best_index: dict[str, int] = {}
-    fallback_index: dict[str, int] = {}
-    form_index: dict[str, int] = {}
-    counter = 0
-    with src_path.open("r", encoding="utf-8") as src:
-        for line in src:
-            if '"lang_code": "en"' not in line:
-                continue
-            try:
-                entry = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            counter += 1
-            word = entry.get("word") or ""
-            if not WORD_RE.fullmatch(word):
-                continue
-            key = normalize_key(word)
-            if not key:
-                continue
-            translations = ordered_translations(entry)
+        best: dict[str, list[str]] = {}
+        fallback: dict[str, list[str]] = {}
+        forms: dict[str, str] = {}
+        best_index: dict[str, int] = {}
+        fallback_index: dict[str, int] = {}
+        form_index: dict[str, int] = {}
+        counter = 0
+        with src_path.open("r", encoding="utf-8") as src:
+            for line in src:
+                if '"lang_code": "en"' not in line:
+                    continue
+                try:
+                    entry = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                counter += 1
+                word = entry.get("word") or ""
+                if not WORD_RE.fullmatch(word):
+                    continue
+                key = normalize_key(word)
+                if not key:
+                    continue
+                translations = ordered_translations(entry)
+                if translations:
+                    if is_low_value(entry):
+                        if key not in fallback:
+                            fallback[key] = translations
+                            fallback_index[key] = counter
+                    elif key not in best:
+                        best[key] = translations
+                        best_index[key] = counter
+                    continue
+                lemma = entry_lemma(entry)
+                if lemma and lemma != key and key not in forms:
+                    forms[key] = lemma
+                    form_index[key] = counter
+
+        def resolve(key: str, depth: int = 0) -> list[str]:
+            own = best.get(key)
+            own_index = best_index.get(key)
+            if own is None:
+                own = fallback.get(key)
+                own_index = fallback_index.get(key)
+            lemma = forms.get(key)
+            if (
+                depth < 4
+                and lemma is not None
+                and form_index.get(key, 1 << 60)
+                < (own_index if own_index is not None else 1 << 60)
+            ):
+                resolved = resolve(lemma, depth + 1)
+                if resolved:
+                    return resolved
+            if own:
+                return own
+            if lemma and depth < 4:
+                return resolve(lemma, depth + 1)
+            return []
+
+        entries: dict[str, str] = {}
+        for key in best.keys() | fallback.keys() | forms.keys():
+            translations = resolve(key)
             if translations:
-                if is_low_value(entry):
-                    if key not in fallback:
-                        fallback[key] = translations
-                        fallback_index[key] = counter
-                elif key not in best:
-                    best[key] = translations
-                    best_index[key] = counter
+                entries[key] = ", ".join(translations)
+        for key, lemma in forms.items():
+            if key in overrides or lemma not in overrides:
                 continue
-            lemma = entry_lemma(entry)
-            if lemma and lemma != key and key not in forms:
-                forms[key] = lemma
-                form_index[key] = counter
+            if best.get(key) is None and fallback.get(key) is None:
+                # A pure inflected form (banks, could, ...) of an overridden word.
+                entries[key] = overrides[lemma]
+        entries.update(overrides)
 
-    def resolve(key: str, depth: int = 0) -> list[str]:
-        own = best.get(key)
-        own_index = best_index.get(key)
-        if own is None:
-            own = fallback.get(key)
-            own_index = fallback_index.get(key)
-        lemma = forms.get(key)
-        if (
-            depth < 4
-            and lemma is not None
-            and form_index.get(key, 1 << 60)
-            < (own_index if own_index is not None else 1 << 60)
-        ):
-            resolved = resolve(lemma, depth + 1)
-            if resolved:
-                return resolved
-        if own:
-            return own
-        if lemma and depth < 4:
-            return resolve(lemma, depth + 1)
-        return []
-
-    entries: dict[str, str] = {}
-    for key in best.keys() | fallback.keys() | forms.keys():
-        translations = resolve(key)
-        if translations:
-            entries[key] = ", ".join(translations)
-    for key, lemma in forms.items():
-        if key in overrides or lemma not in overrides:
-            continue
-        if best.get(key) is None and fallback.get(key) is None:
-            # A pure inflected form (banks, could, ...) of an overridden word.
-            entries[key] = overrides[lemma]
-    entries.update(overrides)
-
-    out.executemany(
-        "INSERT OR IGNORE INTO entry (text_key, translation) VALUES (?, ?)",
-        sorted(entries.items()),
-    )
-    out.commit()
-    out.execute("VACUUM")
-    out.close()
+        out.executemany(
+            "INSERT OR IGNORE INTO entry (text_key, translation) VALUES (?, ?)",
+            sorted(entries.items()),
+        )
+        out.commit()
+        out.execute("VACUUM")
 
 
 def load_overrides() -> dict[str, str]:
@@ -336,15 +341,27 @@ def main() -> int:
     out_path = (
         Path(sys.argv[2])
         if len(sys.argv) > 2
-        else Path("assets/dictionary/en_ru.sqlite3")
+        else Path("assets/dictionary/en_ru.sqlite3.gz")
     )
-    build(src_path, out_path, load_overrides())
-    count = (
-        sqlite3.connect(out_path)
-        .execute("SELECT COUNT(*) FROM entry")
-        .fetchone()[0]
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(
+        prefix="en_ru_", suffix=".sqlite3", dir=out_path.parent
     )
-    print(f"{out_path}: {count} entries")
+    os.close(fd)
+    tmp_path = Path(tmp_name)
+    try:
+        build(src_path, tmp_path, load_overrides())
+        with closing(sqlite3.connect(tmp_path)) as db:
+            count = db.execute("SELECT COUNT(*) FROM entry").fetchone()[0]
+        raw = tmp_path.read_bytes()
+    finally:
+        tmp_path.unlink(missing_ok=True)
+    compressed = gzip.compress(raw, compresslevel=9, mtime=0)
+    out_path.write_bytes(compressed)
+    print(
+        f"{out_path}: {count} entries, {len(raw)} bytes uncompressed, "
+        f"{len(compressed)} bytes gzipped"
+    )
     return 0
 
 

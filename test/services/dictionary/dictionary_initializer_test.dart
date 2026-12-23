@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:parley/services/dictionary/dictionary_initializer.dart';
 import 'package:path/path.dart' as p;
 
+Uint8List _gzipped(List<int> bytes) => Uint8List.fromList(gzip.encode(bytes));
+
 class FakeDictionaryLoader implements DictionaryAssetLoader {
   FakeDictionaryLoader(this.bytes);
 
@@ -43,9 +45,9 @@ void main() {
     }
   });
 
-  test('first call copies the bundled file', () async {
+  test('first call unpacks the bundled gzipped file', () async {
     final FakeDictionaryLoader loader = FakeDictionaryLoader(
-      Uint8List.fromList(<int>[1, 2, 3]),
+      _gzipped(<int>[1, 2, 3]),
     );
 
     final File file = await ensureDictionaryFile(
@@ -59,9 +61,7 @@ void main() {
   });
 
   test('an existing non-empty copy is never overwritten', () async {
-    final FakeDictionaryLoader first = FakeDictionaryLoader(
-      Uint8List.fromList(<int>[1]),
-    );
+    final FakeDictionaryLoader first = FakeDictionaryLoader(_gzipped(<int>[1]));
     final File file = await ensureDictionaryFile(
       loader: first,
       documentsDir: temp,
@@ -69,7 +69,7 @@ void main() {
     await file.writeAsBytes(<int>[7, 7, 7]);
 
     final FakeDictionaryLoader second = FakeDictionaryLoader(
-      Uint8List.fromList(<int>[9]),
+      _gzipped(<int>[9]),
     );
     final File again = await ensureDictionaryFile(
       loader: second,
@@ -92,7 +92,7 @@ void main() {
     await marker.writeAsString('${dictionaryAssetVersion - 1}');
 
     final FakeDictionaryLoader loader = FakeDictionaryLoader(
-      Uint8List.fromList(<int>[9]),
+      _gzipped(<int>[9]),
     );
     final File again = await ensureDictionaryFile(
       loader: loader,
@@ -112,7 +112,7 @@ void main() {
     await target.writeAsBytes(<int>[7, 7, 7]);
 
     final FakeDictionaryLoader loader = FakeDictionaryLoader(
-      Uint8List.fromList(<int>[9]),
+      _gzipped(<int>[9]),
     );
     final File again = await ensureDictionaryFile(
       loader: loader,
@@ -135,7 +135,7 @@ void main() {
     await marker.writeAsString('$dictionaryAssetVersion');
 
     final FakeDictionaryLoader loader = FakeDictionaryLoader(
-      Uint8List.fromList(<int>[9]),
+      _gzipped(<int>[9]),
     );
     final File again = await ensureDictionaryFile(
       loader: loader,
@@ -144,6 +144,63 @@ void main() {
 
     expect(await again.readAsBytes(), <int>[9]);
     expect(loader.calls, 1);
+  });
+
+  test('a corrupt gzip asset does not touch an existing copy', () async {
+    final File target = File(
+      p.join(temp.path, 'parley', 'dictionary', 'en_ru.sqlite3'),
+    );
+    await target.create(recursive: true);
+    await target.writeAsBytes(<int>[7, 7, 7]);
+    final File marker = File(
+      p.join(temp.path, 'parley', 'dictionary', 'asset_version'),
+    );
+    await marker.writeAsString('${dictionaryAssetVersion - 1}');
+
+    final FakeDictionaryLoader loader = FakeDictionaryLoader(
+      Uint8List.fromList(<int>[1, 2, 3, 4]),
+    );
+
+    await expectLater(
+      ensureDictionaryFile(loader: loader, documentsDir: temp),
+      throwsFormatException,
+    );
+
+    expect(await target.readAsBytes(), <int>[7, 7, 7]);
+    expect(
+      (await marker.readAsString()).trim(),
+      '${dictionaryAssetVersion - 1}',
+    );
+  });
+
+  test('a corrupt gzip asset does not create a dictionary copy', () async {
+    final FakeDictionaryLoader loader = FakeDictionaryLoader(
+      Uint8List.fromList(<int>[1, 2, 3, 4]),
+    );
+
+    await expectLater(
+      ensureDictionaryFile(loader: loader, documentsDir: temp),
+      throwsFormatException,
+    );
+
+    final File target = File(
+      p.join(temp.path, 'parley', 'dictionary', 'en_ru.sqlite3'),
+    );
+    final File marker = File(
+      p.join(temp.path, 'parley', 'dictionary', 'asset_version'),
+    );
+    expect(await target.exists(), isFalse);
+    expect(await marker.exists(), isFalse);
+  });
+
+  test('the bundled asset exists and unpacks to a SQLite database', () async {
+    final File asset = File(dictionaryAssetPath);
+    expect(await asset.exists(), isTrue);
+
+    final List<int> unpacked = gzip.decode(await asset.readAsBytes());
+
+    expect(unpacked.length, greaterThan(16));
+    expect(unpacked.sublist(0, 16), 'SQLite format 3\u0000'.codeUnits);
   });
 
   test('defaults to the application documents directory', () async {
@@ -159,7 +216,7 @@ void main() {
     addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
     final FakeDictionaryLoader loader = FakeDictionaryLoader(
-      Uint8List.fromList(<int>[1, 2, 3]),
+      _gzipped(<int>[1, 2, 3]),
     );
     final File file = await ensureDictionaryFile(loader: loader);
 
@@ -178,6 +235,7 @@ void main() {
     ).load();
 
     expect(bundle.loaded, <String>[dictionaryAssetPath]);
+    expect(dictionaryAssetPath, endsWith('.gz'));
     expect(
       data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
       <int>[4, 5, 6],

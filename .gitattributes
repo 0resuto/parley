@@ -5,6 +5,7 @@
 
 *.jar binary
 *.apk binary
+*.gz binary
 *.keystore binary
 *.jks binary
 *.png binary

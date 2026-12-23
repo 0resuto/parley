@@ -5,11 +5,14 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 /// Asset path of the bundled dictionary (SPEC 5.11).
-const String dictionaryAssetPath = 'assets/dictionary/en_ru.sqlite3';
+///
+/// The SQLite database is stored gzipped and unpacked into `en_ru.sqlite3`
+/// when copied into app documents.
+const String dictionaryAssetPath = 'assets/dictionary/en_ru.sqlite3.gz';
 
 /// Version of the bundled dictionary asset.
 ///
-/// Bump this whenever `assets/dictionary/en_ru.sqlite3` is rebuilt so
+/// Bump this whenever `assets/dictionary/en_ru.sqlite3.gz` is rebuilt so
 /// installed apps replace their stale copy (SPEC 5.11).
 const int dictionaryAssetVersion = 3;
 
@@ -34,9 +37,12 @@ class RootBundleDictionaryLoader implements DictionaryAssetLoader {
 
 /// Copies the bundled dictionary into `<app docs>/parley/dictionary/`.
 ///
-/// The copy is refreshed when the shipped [dictionaryAssetVersion] changes
-/// (or when no version marker exists yet); within one version an existing
-/// non-empty copy is never overwritten (SPEC 5.11).
+/// The bundled asset is gzipped; it is unpacked into `en_ru.sqlite3` while
+/// copying. The copy is refreshed when the shipped [dictionaryAssetVersion]
+/// changes (or when no version marker exists yet); within one version an
+/// existing non-empty copy is never overwritten (SPEC 5.11). Throws a
+/// [FormatException] when the bundled bytes are not valid gzip, leaving any
+/// existing copy untouched.
 Future<File> ensureDictionaryFile({
   required DictionaryAssetLoader loader,
   Directory? documentsDir,
@@ -50,11 +56,11 @@ Future<File> ensureDictionaryFile({
     return target;
   }
   final ByteData data = await loader.load();
-  await dir.create(recursive: true);
-  await target.writeAsBytes(
+  final List<int> unpacked = gzip.decode(
     data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
-    flush: true,
   );
+  await dir.create(recursive: true);
+  await target.writeAsBytes(unpacked, flush: true);
   await marker.writeAsString('$dictionaryAssetVersion', flush: true);
   return target;
 }
