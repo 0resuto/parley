@@ -18,7 +18,7 @@ void main() {
   setUp(setUpChatScreenHarness);
   tearDown(tearDownChatScreenHarness);
 
-  group('ChatScreen 6.4', () {
+  group('ChatScreen', () {
     testWidgets('error banner with Retry recovers', (
       WidgetTester tester,
     ) async {
@@ -95,7 +95,7 @@ void main() {
         find.text(const NotConfiguredFailure().userMessage),
         findsOneWidget,
       );
-      // NotConfigured offers Settings instead of Retry (T-19).
+      // NotConfigured offers Settings instead of Retry.
       expect(find.byKey(const Key('chatRetryButton')), findsNothing);
       // The typed text is kept for after the user configures the app.
       final TextField input = tester.widget(find.byKey(const Key('chatInput')));

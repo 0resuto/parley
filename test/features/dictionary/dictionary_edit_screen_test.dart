@@ -11,7 +11,7 @@ import 'package:parley/services/srs/srs_service.dart';
 import '../../helpers/fake_clock.dart';
 import '../../helpers/fake_unit_repository.dart';
 
-/// [FakeUnitRepository] double whose Known toggle always fails (9.1).
+/// [FakeUnitRepository] double whose Known toggle always fails.
 class FailingKnownRepository extends FakeUnitRepository {
   FailingKnownRepository({required super.clock});
 
@@ -21,7 +21,7 @@ class FailingKnownRepository extends FakeUnitRepository {
   }
 }
 
-/// [FakeUnitRepository] double whose delete always fails (9.1).
+/// [FakeUnitRepository] double whose delete always fails.
 class FailingDeleteRepository extends FakeUnitRepository {
   FailingDeleteRepository({required super.clock});
 
@@ -31,7 +31,7 @@ class FailingDeleteRepository extends FakeUnitRepository {
   }
 }
 
-/// [FakeUnitRepository] whose [findByKey] can be held open (A-29).
+/// [FakeUnitRepository] whose [findByKey] can be held open.
 class GatedLookupRepository extends FakeUnitRepository {
   GatedLookupRepository({required super.clock});
 

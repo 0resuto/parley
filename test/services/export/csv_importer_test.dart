@@ -8,7 +8,7 @@ import 'package:parley/services/export/csv_importer.dart';
 
 import '../../helpers/fake_clock.dart';
 
-/// Counts repository calls so the bulk path can be asserted (A-13).
+/// Counts repository calls so the bulk path can be asserted.
 class CountingUnits extends UnitRepository {
   // The super field `_db` is private, so a super parameter is impossible.
   // ignore: use_super_parameters
@@ -82,7 +82,7 @@ void main() {
       expect(await units.findByKey('cow'), isNotNull);
     });
 
-    test('header with extra columns is ignored (A-58)', () async {
+    test('header with extra columns is ignored', () async {
       final summary = await importer.importCsv(
         'word;translation;note\ncow;корова;животное',
       );

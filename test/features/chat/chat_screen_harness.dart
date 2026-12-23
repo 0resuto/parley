@@ -81,7 +81,7 @@ class FakeChatSettings implements SettingsRepository {
   Future<bool> isLlmConfigured() async => configured;
 }
 
-/// [FakeChatRepository] double that always fails the initial load (9.1).
+/// [FakeChatRepository] double that always fails the initial load.
 class FailingChatLoadRepository extends FakeChatRepository {
   FailingChatLoadRepository({required super.clock});
 
@@ -107,7 +107,7 @@ class FlakyChatLoadRepository extends FakeChatRepository {
   }
 }
 
-/// [FakeChatRepository] whose [getConversation] can be held open (A-35).
+/// [FakeChatRepository] whose [getConversation] can be held open.
 class GatedChatRepository extends FakeChatRepository {
   GatedChatRepository({required super.clock});
 

@@ -83,7 +83,7 @@ class FakeHistoryLlmClient implements LlmClient {
   }
 }
 
-/// [ChatRepository] double that always fails listing (PLAN 9.1).
+/// [ChatRepository] double that always fails listing.
 class FailingListChatRepository extends FakeChatRepository {
   FailingListChatRepository({required super.clock});
 
@@ -109,7 +109,7 @@ class FlakyListChatRepository extends FakeChatRepository {
   }
 }
 
-/// [ChatRepository] double whose deletes always fail (A-30).
+/// [ChatRepository] double whose deletes always fail.
 class FailingDeleteChatRepository extends FakeChatRepository {
   FailingDeleteChatRepository({required super.clock});
 
@@ -139,7 +139,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  group('ConversationsScreen 6.7', () {
+  group('ConversationsScreen', () {
     testWidgets('history list keeps the bottom safe area', (
       WidgetTester tester,
     ) async {
@@ -258,7 +258,7 @@ void main() {
         content: 'bump second',
       );
 
-      // (T-17) the fake's stream must mirror watchConversations:
+      // The fake's stream must mirror watchConversations:
       // updatedAt DESC, id DESC.
       final List<Conversation> watched = await chats.watchConversations().first;
       expect(watched.map((c) => c.id).toList(), [second.id, first.id]);
@@ -372,7 +372,7 @@ void main() {
 
         // The trash icon never removed the row from the tree; the failed
         // delete must report the error, reload the list and keep the row
-        // dismissible (T-19).
+        // dismissible.
         expect(find.text('Could not delete the conversation.'), findsOneWidget);
         expect(find.text('First chat'), findsOneWidget);
         expect(find.text('No conversations yet.'), findsNothing);

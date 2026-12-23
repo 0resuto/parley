@@ -78,7 +78,7 @@ void main() {
       );
     });
 
-    test('reads uppercase keys (A-43)', () {
+    test('reads uppercase keys', () {
       final StarDictMetadata metadata = parseStarDictIfo(
         "StarDict's dict ifo file\n"
         'BookName=My Book\n'
@@ -107,7 +107,7 @@ void main() {
       expect(parseStarDictEntry(data, null)!.text, 'корова');
     });
 
-    test('reads an unknown type byte as a C-string (A-47)', () {
+    test('reads an unknown type byte as a C-string', () {
       final Uint8List data = Uint8List.fromList([
         0x6e, // 'n' — WordNet data, not a known text type
         ...utf8.encode('junk'),
@@ -120,7 +120,7 @@ void main() {
       expect(parseStarDictEntry(data, null)!.text, 'корова');
     });
 
-    test('skips a length-prefixed payload and keeps parsing (A-47)', () {
+    test('skips a length-prefixed payload and keeps parsing', () {
       final Uint8List data = Uint8List.fromList([
         0x50, // 'P'
         0, 0, 0, 3, // payload size
@@ -175,7 +175,7 @@ void main() {
       expect(parseStarDictEntry(data, null), isNull);
     });
 
-    test('xdxf fallback drops the <k> headword (A-44)', () {
+    test('xdxf fallback drops the <k> headword', () {
       final Uint8List data = Uint8List.fromList(
         utf8.encode('<k>cow</k><def>корова</def>'),
       );
@@ -183,7 +183,7 @@ void main() {
       expect(parseStarDictEntry(data, 'x')!.text, 'корова');
     });
 
-    test('xdxf translations do not swallow nested examples (A-44)', () {
+    test('xdxf translations do not swallow nested examples', () {
       final Uint8List data = Uint8List.fromList(
         utf8.encode('<k>cow</k><def><tr>корова <ex>a cow</ex></tr></def>'),
       );
@@ -412,7 +412,7 @@ void main() {
       await source.dispose();
     });
 
-    test('finds files with uppercase extensions (A-39)', () async {
+    test('finds files with uppercase extensions', () async {
       counter++;
       final Directory dir = Directory('${tempDir.path}/d$counter');
       await dir.create(recursive: true);
@@ -442,7 +442,7 @@ void main() {
       await source.dispose();
     });
 
-    test('a failed open is retried after the files appear (A-45)', () async {
+    test('a failed open is retried after the files appear', () async {
       counter++;
       final Directory dir = Directory('${tempDir.path}/d$counter');
       await dir.create(recursive: true);
@@ -461,7 +461,7 @@ void main() {
       await source.dispose();
     });
 
-    test('a truncated .dict fails instead of a partial entry (A-48)', () async {
+    test('a truncated .dict fails instead of a partial entry', () async {
       counter++;
       final Directory dir = Directory('${tempDir.path}/d$counter');
       await dir.create(recursive: true);
@@ -478,7 +478,7 @@ void main() {
       await source.dispose();
     });
 
-    test('a dictzip body with a wrong chunk table fails (A-48)', () async {
+    test('a dictzip body with a wrong chunk table fails', () async {
       counter++;
       final Directory dir = Directory('${tempDir.path}/d$counter');
       await dir.create(recursive: true);

@@ -73,7 +73,7 @@ List<TextSpan> _wordSpans(RichText rich) {
 }
 
 void main() {
-  group('MessageText 6.5', () {
+  group('MessageText', () {
     testWidgets('visible text equals stripped message text', (
       WidgetTester tester,
     ) async {

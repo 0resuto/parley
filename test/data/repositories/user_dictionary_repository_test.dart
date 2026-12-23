@@ -99,7 +99,7 @@ void main() {
       );
     });
 
-    test('rejects a blank format (A-53)', () async {
+    test('rejects a blank format', () async {
       expect(
         () => repo.add(
           name: 'x',
@@ -115,7 +115,7 @@ void main() {
       expect(await repo.watchAll().first, isEmpty);
     });
 
-    test('a duplicate path is rejected by the schema (A-55)', () async {
+    test('a duplicate path is rejected by the schema', () async {
       await addDictionary(
         'first',
         targetLang: 'ru',
@@ -300,7 +300,7 @@ void main() {
       expect(await repo.lookup('cow', targetLang: 'ru'), isNull);
     });
 
-    test('a path outside the dictionaries root is kept (A-54)', () async {
+    test('a path outside the dictionaries root is kept', () async {
       final Directory outside = await Directory.systemTemp.createTemp(
         'parley_outside',
       );
@@ -323,7 +323,7 @@ void main() {
       expect(await outside.exists(), isTrue);
     });
 
-    test('positions are compacted after remove (A-55)', () async {
+    test('positions are compacted after remove', () async {
       await addDictionary('first', targetLang: 'ru', entries: {'cow': 'a'});
       final int second = await addDictionary(
         'second',

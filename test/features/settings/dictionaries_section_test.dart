@@ -59,7 +59,7 @@ class FakeImporter implements DictionaryImporter {
   Completer<DictionaryImportSummary>? pending;
   bool cancelRequested = false;
 
-  /// The `onProgress` callbacks the widget passed in, oldest first (A-49).
+  /// The `onProgress` callbacks the widget passed in, oldest first.
   final List<void Function(DictionaryImportProgress)> progressCallbacks = [];
 
   @override
@@ -107,7 +107,7 @@ class FakeImporter implements DictionaryImporter {
 }
 
 /// Blocks `setEnabled`/`move` until the test releases [gate], so the busy
-/// state stays observable (A-49).
+/// state stays observable.
 class GatedUserDictionaryRepository extends UserDictionaryRepository {
   GatedUserDictionaryRepository(
     super.db, {
@@ -133,7 +133,7 @@ class GatedUserDictionaryRepository extends UserDictionaryRepository {
 }
 
 /// [UserDictionaryRepository] double whose [watchAll] always fails, to
-/// exercise the section's error branch (T-19).
+/// exercise the section's error branch.
 class FlakyUserDictionaryRepository extends UserDictionaryRepository {
   FlakyUserDictionaryRepository(
     super.db, {
@@ -157,7 +157,7 @@ void main() {
   int counter = 0;
 
   setUp(() async {
-    // (T-20) Close streams synchronously so disposing the widget tree leaves
+    // Close streams synchronously so disposing the widget tree leaves
     // no drift timer pending; `unmount` and `db.close().timeout` are not
     // needed. Same pattern as `test/app_test.dart`.
     db = AppDatabase(
@@ -245,7 +245,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  group('DictionariesSection (5.12)', () {
+  group('DictionariesSection', () {
     testWidgets('always shows the bundled dictionary row', (
       WidgetTester tester,
     ) async {
@@ -256,7 +256,7 @@ void main() {
       expect(find.text('No imported dictionaries yet.'), findsOneWidget);
     });
 
-    testWidgets('lists the bundled dictionary after the user ones (A-67)', (
+    testWidgets('lists the bundled dictionary after the user ones', (
       WidgetTester tester,
     ) async {
       await addDictionary(tester, 'My words');
@@ -366,7 +366,7 @@ void main() {
       expect(find.text('Dictionary language'), findsNothing);
     });
 
-    testWidgets('a double tap opens only one picker (A-15)', (
+    testWidgets('a double tap opens only one picker', (
       WidgetTester tester,
     ) async {
       picker.gate = Completer<List<String>?>();
@@ -407,53 +407,52 @@ void main() {
       expect(find.byKey(const Key('importCancelButton')), findsNothing);
     });
 
-    testWidgets(
-      'a straggler progress from a finished import is ignored (A-49)',
-      (WidgetTester tester) async {
-        importer.pending = Completer<DictionaryImportSummary>();
-        picker.nextFiles = const ['x.ifo', 'x.idx', 'x.dict'];
-        await pumpSettings(tester);
+    testWidgets('a straggler progress from a finished import is ignored', (
+      WidgetTester tester,
+    ) async {
+      importer.pending = Completer<DictionaryImportSummary>();
+      picker.nextFiles = const ['x.ifo', 'x.idx', 'x.dict'];
+      await pumpSettings(tester);
 
-        // First import: start it and let it finish.
-        await tapImport(tester);
-        await tester.tap(find.byKey(const Key('dictionaryLanguageImport')));
-        await tester.pumpAndSettle();
-        expect(find.text('Copying files… 50%'), findsOneWidget);
-        importer.pending!.complete(
-          const DictionaryImportSummary(name: 'Test Dictionary', wordCount: 2),
-        );
-        await tester.pumpAndSettle();
-        expect(find.byKey(const Key('importProgressLabel')), findsNothing);
-        // Let the success snackbar disappear so it cannot cover the tile.
-        await tester.pump(const Duration(seconds: 5));
-        await tester.pumpAndSettle();
+      // First import: start it and let it finish.
+      await tapImport(tester);
+      await tester.tap(find.byKey(const Key('dictionaryLanguageImport')));
+      await tester.pumpAndSettle();
+      expect(find.text('Copying files… 50%'), findsOneWidget);
+      importer.pending!.complete(
+        const DictionaryImportSummary(name: 'Test Dictionary', wordCount: 2),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('importProgressLabel')), findsNothing);
+      // Let the success snackbar disappear so it cannot cover the tile.
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
 
-        // Second import is running.
-        importer.pending = Completer<DictionaryImportSummary>();
-        await tapImport(tester);
-        await tester.tap(find.byKey(const Key('dictionaryLanguageImport')));
-        await tester.pumpAndSettle();
-        expect(find.text('Copying files… 50%'), findsOneWidget);
+      // Second import is running.
+      importer.pending = Completer<DictionaryImportSummary>();
+      await tapImport(tester);
+      await tester.tap(find.byKey(const Key('dictionaryLanguageImport')));
+      await tester.pumpAndSettle();
+      expect(find.text('Copying files… 50%'), findsOneWidget);
 
-        // The first import's callback fires late; it must not overwrite the
-        // running import's progress.
-        importer.progressCallbacks.first(
-          const DictionaryImportProgress(
-            phase: ImportPhase.indexing,
-            fraction: 0.9,
-          ),
-        );
-        await tester.pump();
+      // The first import's callback fires late; it must not overwrite the
+      // running import's progress.
+      importer.progressCallbacks.first(
+        const DictionaryImportProgress(
+          phase: ImportPhase.indexing,
+          fraction: 0.9,
+        ),
+      );
+      await tester.pump();
 
-        expect(find.text('Building index… 90%'), findsNothing);
-        expect(find.text('Copying files… 50%'), findsOneWidget);
+      expect(find.text('Building index… 90%'), findsNothing);
+      expect(find.text('Copying files… 50%'), findsOneWidget);
 
-        importer.pending!.complete(
-          const DictionaryImportSummary(name: 'Test Dictionary', wordCount: 2),
-        );
-        await tester.pumpAndSettle();
-      },
-    );
+      importer.pending!.complete(
+        const DictionaryImportSummary(name: 'Test Dictionary', wordCount: 2),
+      );
+      await tester.pumpAndSettle();
+    });
 
     testWidgets('the switch disables a dictionary', (
       WidgetTester tester,
@@ -466,7 +465,7 @@ void main() {
       await tester.tap(find.byKey(ValueKey('dictionarySwitch_$id')));
       await tester.pumpAndSettle();
 
-      // (T-20) Drift stream events are delivered on the real event loop; a
+      // Drift stream events are delivered on the real event loop; a
       // plain await never completes in the fake-async widget zone.
       final bool enabled = (await tester.runAsync(
         () async => (await repo.watchAll().first).single.enabled,
@@ -474,7 +473,7 @@ void main() {
       expect(enabled, isFalse);
     });
 
-    testWidgets('a double tap on the switch writes once (A-49)', (
+    testWidgets('a double tap on the switch writes once', (
       WidgetTester tester,
     ) async {
       final int id = await addDictionary(tester, 'My words');
@@ -523,7 +522,7 @@ void main() {
       expect(meaning, 'бык');
     });
 
-    testWidgets('a double tap on the arrows moves once (A-49)', (
+    testWidgets('a double tap on the arrows moves once', (
       WidgetTester tester,
     ) async {
       final int id = await addDictionary(tester, 'My words');
@@ -602,7 +601,7 @@ void main() {
       expect(kept, isTrue);
     });
 
-    testWidgets('a dictionaries stream error keeps import working (T-19)', (
+    testWidgets('a dictionaries stream error keeps import working', (
       WidgetTester tester,
     ) async {
       final FlakyUserDictionaryRepository flaky = FlakyUserDictionaryRepository(

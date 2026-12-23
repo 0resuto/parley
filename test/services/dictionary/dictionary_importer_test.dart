@@ -162,36 +162,33 @@ void main() {
       );
     });
 
-    test(
-      'two imports at the same time get distinct directories (T-11)',
-      () async {
-        final List<String> first = await makeStarFiles(
-          entries: {'cow': 'корова'},
-          bookName: 'First',
-        );
-        final List<String> second = await makeStarFiles(
-          entries: {'bank': 'банк'},
-          bookName: 'Second',
-        );
+    test('two imports at the same time get distinct directories', () async {
+      final List<String> first = await makeStarFiles(
+        entries: {'cow': 'корова'},
+        bookName: 'First',
+      );
+      final List<String> second = await makeStarFiles(
+        entries: {'bank': 'банк'},
+        bookName: 'Second',
+      );
 
-        await importer.importFiles(first, targetLang: 'ru');
-        await importer.importFiles(second, targetLang: 'ru');
+      await importer.importFiles(first, targetLang: 'ru');
+      await importer.importFiles(second, targetLang: 'ru');
 
-        final rows = await repo.watchAll().first;
-        expect(rows, hasLength(2));
-        final String stamp = clock.now().millisecondsSinceEpoch.toString();
-        expect(rows.map((row) => p.basename(row.path)), [stamp, '${stamp}_1']);
-        // Both metadata rows point at their own usable copy.
-        expect(
-          (await repo.lookup('cow', targetLang: 'ru'))!.translation,
-          'корова',
-        );
-        expect(
-          (await repo.lookup('bank', targetLang: 'ru'))!.translation,
-          'банк',
-        );
-      },
-    );
+      final rows = await repo.watchAll().first;
+      expect(rows, hasLength(2));
+      final String stamp = clock.now().millisecondsSinceEpoch.toString();
+      expect(rows.map((row) => p.basename(row.path)), [stamp, '${stamp}_1']);
+      // Both metadata rows point at their own usable copy.
+      expect(
+        (await repo.lookup('cow', targetLang: 'ru'))!.translation,
+        'корова',
+      );
+      expect(
+        (await repo.lookup('bank', targetLang: 'ru'))!.translation,
+        'банк',
+      );
+    });
 
     test('accepts a dictzip body', () async {
       final List<String> paths = await makeStarFiles(dictZip: true);
@@ -208,7 +205,7 @@ void main() {
       );
     });
 
-    test('accepts uppercase extensions end to end (A-39)', () async {
+    test('accepts uppercase extensions end to end', () async {
       final List<String> paths = await makeStarFiles();
       final String base = p.basenameWithoutExtension(paths.first);
       final Directory src = File(paths.first).parent;
@@ -232,7 +229,7 @@ void main() {
       );
     });
 
-    test('accepts an uppercase .DICT.DZ body (A-39)', () async {
+    test('accepts an uppercase .DICT.DZ body', () async {
       final List<String> paths = await makeStarFiles(dictZip: true);
       final String base = p.basenameWithoutExtension(paths.first);
       final Directory src = File(paths.first).parent;
@@ -319,7 +316,7 @@ void main() {
       );
     });
 
-    test('skips AppleDouble files in a zip (A-41)', () async {
+    test('skips AppleDouble files in a zip', () async {
       final List<String> paths = await makeStarFiles();
       final Directory zipDir = await makeDir();
       final Directory forks = await makeDir();
@@ -342,7 +339,7 @@ void main() {
       );
     });
 
-    test('rejects duplicate names in a zip (A-41)', () async {
+    test('rejects duplicate names in a zip', () async {
       final List<String> paths = await makeStarFiles();
       final Directory zipDir = await makeDir();
       // Two entries with different paths but the same basename extract to
@@ -371,7 +368,7 @@ void main() {
       );
     });
 
-    test('flattens traversal names into the destination (T-12)', () async {
+    test('flattens traversal names into the destination', () async {
       final List<String> paths = await makeStarFiles();
       final Directory zipDir = await makeDir();
       final String zipPath = await zipFilesAs(
@@ -400,7 +397,7 @@ void main() {
       );
     });
 
-    test('rejects a zip with a second escaping .ifo (T-12)', () async {
+    test('rejects a zip with a second escaping .ifo', () async {
       final List<String> paths = await makeStarFiles();
       final Directory zipDir = await makeDir();
       final String zipPath = await zipFilesAs(
@@ -424,7 +421,7 @@ void main() {
       expect(await storeDirs(), isEmpty);
     });
 
-    test('rejects an empty zip archive (T-12)', () async {
+    test('rejects an empty zip archive', () async {
       final Directory zipDir = await makeDir();
       final String zipPath = await zipFiles(
         dir: zipDir,
@@ -446,7 +443,7 @@ void main() {
       expect(await storeDirs(), isEmpty);
     });
 
-    test('accepts an uppercase .ZIP with uppercase entries (T-12)', () async {
+    test('accepts an uppercase .ZIP with uppercase entries', () async {
       final List<String> paths = await makeStarFiles();
       final String base = p.basenameWithoutExtension(paths.first).toUpperCase();
       final Directory src = File(paths.first).parent;
@@ -474,7 +471,7 @@ void main() {
       );
     });
 
-    test('enforces the zip entry limit (A-41)', () async {
+    test('enforces the zip entry limit', () async {
       final List<String> paths = await makeStarFiles();
       final Directory zipDir = await makeDir();
       final String zipPath = await zipFiles(
@@ -493,7 +490,7 @@ void main() {
       expect(outcome.message, 'The .zip archive contains too many files.');
     });
 
-    test('enforces the zip extraction size limit (A-41)', () async {
+    test('enforces the zip extraction size limit', () async {
       final List<String> paths = await makeStarFiles();
       final Directory zipDir = await makeDir();
       final String zipPath = await zipFiles(
@@ -600,7 +597,7 @@ void main() {
       );
     });
 
-    test('a non-UTF8 .ifo fails with a clear message (A-46)', () async {
+    test('a non-UTF8 .ifo fails with a clear message', () async {
       final List<String> paths = await makeStarFiles();
       await File(paths.first).writeAsBytes([0xFF, 0xFE, 0x00, 0x01]);
 
@@ -728,7 +725,7 @@ void main() {
       expect(outcome.kind, ImportOutcomeKind.cancelled);
     });
 
-    test('cancel before the isolate starts never writes (A-40)', () async {
+    test('cancel before the isolate starts never writes', () async {
       final List<String> paths = await makeStarFiles();
       final Directory first = Directory('${storeRoot.path}/iso_pre_a');
       final Directory second = Directory('${storeRoot.path}/iso_pre_b');

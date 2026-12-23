@@ -12,7 +12,7 @@ void main() {
   setUp(setUpChatScreenHarness);
   tearDown(tearDownChatScreenHarness);
 
-  group('ChatScreen 6.4', () {
+  group('ChatScreen', () {
     testWidgets('send shows user bubble and streamed reply', (
       WidgetTester tester,
     ) async {
@@ -136,7 +136,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // The next message typed during the stream must survive the send's
-      // completion (A-32).
+      // completion.
       expect(find.byKey(const Key('chatSendButton')), findsOneWidget);
       final TextField input = tester.widget(find.byKey(const Key('chatInput')));
       expect(input.controller?.text, 'second');
@@ -162,7 +162,7 @@ void main() {
       expect(find.byKey(const Key('chatStopButton')), findsOneWidget);
 
       // While the reply is still streaming the field accepts the next
-      // message; Send is replaced by Stop (T-19).
+      // message; Send is replaced by Stop.
       await tester.enterText(
         find.byKey(const Key('chatInput')),
         'second draft',
@@ -207,7 +207,7 @@ void main() {
       expect(controller.position.pixels, 0);
 
       // A long chunk makes the streaming bubble overflow the viewport;
-      // the list must follow the growing text (A-33).
+      // the list must follow the growing text.
       final String long = List<String>.generate(
         80,
         (int i) => 'line $i',
@@ -255,7 +255,7 @@ void main() {
       );
 
       // The user scrolls up to re-read; the next grown chunk must bring
-      // the list back to the newest text (T-19: auto-scroll).
+      // the list back to the newest text (auto-scroll).
       await tester.drag(
         find.byKey(const Key('chatList')),
         const Offset(0, 400),
@@ -298,7 +298,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Before the reply is persisted the streaming bubble must already
-      // highlight the dictionary word (A-34).
+      // highlight the dictionary word.
       final RichText rich = tester.widget<RichText>(
         find.byWidgetPredicate(
           (Widget w) =>

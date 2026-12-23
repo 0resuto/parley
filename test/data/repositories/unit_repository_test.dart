@@ -110,7 +110,7 @@ void main() {
       );
     });
 
-    test('update a missing id throws ArgumentError (A-51)', () async {
+    test('update a missing id throws ArgumentError', () async {
       final Unit created = await repo.add(text: 'Cow');
       await repo.delete(created.id);
 

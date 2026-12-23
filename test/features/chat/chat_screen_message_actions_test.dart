@@ -10,7 +10,7 @@ void main() {
   setUp(setUpChatScreenHarness);
   tearDown(tearDownChatScreenHarness);
 
-  group('ChatScreen 6.4', () {
+  group('ChatScreen', () {
     testWidgets('copy and edit actions for a user message', (
       WidgetTester tester,
     ) async {

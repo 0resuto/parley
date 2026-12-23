@@ -142,7 +142,7 @@ class ScriptNotesUpdater extends NotesUpdater {
   final List<Object> script;
   final bool blockFirst;
   final Completer<void> gate = Completer<void>();
-  // (T-20) completes when the first updateOnce call is entered, so the
+  // Completes when the first updateOnce call is entered, so the
   // mutex test needs no polling.
   final Completer<void> entered = Completer<void>();
   int calls = 0;
@@ -220,7 +220,7 @@ void main() {
     await connectivity.dispose();
   });
 
-  group('TutorScheduler 7.4', () {
+  group('TutorScheduler', () {
     test('after-reply below 8 does nothing', () async {
       await addUserMessages(7);
 
@@ -334,7 +334,7 @@ void main() {
       final TutorScheduler scheduler = makeScheduler(notes: notes);
 
       final Future<void> first = scheduler.run();
-      // (T-20) Deterministically wait until the first run is inside updateOnce.
+      // Deterministically wait until the first run is inside updateOnce.
       await notes.entered.future;
       expect(notes.calls, 1);
       expect(scheduler.isRunning, isTrue);

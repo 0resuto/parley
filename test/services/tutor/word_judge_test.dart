@@ -156,7 +156,7 @@ void main() {
     await db.close();
   });
 
-  group('WordJudge 7.1', () {
+  group('WordJudge', () {
     test('no candidates means no LLM call', () async {
       final int id = await makeConversationWith([
         (ChatRole.user, 'Hello there'),

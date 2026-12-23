@@ -29,7 +29,7 @@ void main() {
     return dir;
   }
 
-  // Writes the LF fixture again with [eol] as the only line ending (T-10).
+  // Writes the LF fixture again with [eol] as the only line ending.
   Future<List<DslEntry>> parseVariant(
     Directory dir,
     String lfPath,
@@ -89,7 +89,7 @@ void main() {
       expect(entries.single.translation, 'корова');
     });
 
-    test('reads definitions indented with spaces (A-42)', () async {
+    test('reads definitions indented with spaces', () async {
       final Directory dir = await makeDir();
       final String path = await writeDsl(
         dir: dir,
@@ -106,7 +106,7 @@ void main() {
       expect(entries[1].translation, 'банк');
     });
 
-    test('reads CRLF line endings like LF (T-10)', () async {
+    test('reads CRLF line endings like LF', () async {
       final Directory dir = await makeDir();
       final String lfPath = await writeDsl(
         dir: dir,
@@ -127,7 +127,7 @@ void main() {
       expectSameDslEntries(entries, expected);
     });
 
-    test('reads lone-CR line endings like LF (T-10)', () async {
+    test('reads lone-CR line endings like LF', () async {
       final Directory dir = await makeDir();
       final String lfPath = await writeDsl(
         dir: dir,
@@ -234,7 +234,7 @@ void main() {
       await source.dispose();
     });
 
-    test('a failed open is retried on the next lookup (A-45)', () async {
+    test('a failed open is retried on the next lookup', () async {
       final Directory dir = await makeDir();
       final File cache = File(p.join(dir.path, 'index.sqlite'));
       final IndexDictionarySource source = IndexDictionarySource(cache);

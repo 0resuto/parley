@@ -43,7 +43,7 @@ class _NoUserDictionaries implements UserDictionaryLookup {
   }) async => null;
 }
 
-/// Resolver whose lookups are scripted by the test (A-28).
+/// Resolver whose lookups are scripted by the test.
 class ScriptedResolver extends MeaningResolver {
   ScriptedResolver(this.handler)
     : super(

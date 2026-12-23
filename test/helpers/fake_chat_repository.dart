@@ -52,7 +52,7 @@ class FakeChatRepository implements ChatRepository {
 
   @override
   Stream<List<Conversation>> watchConversations() {
-    // (T-17) mirror the real query: updatedAt DESC, id DESC.
+    // Mirror the real query: updatedAt DESC, id DESC.
     return Stream.value(_sortedConversations());
   }
 
@@ -102,7 +102,7 @@ class FakeChatRepository implements ChatRepository {
           }
         }
         if (nonBlank == 1) {
-          // (A-56) mirror the repository: cut on runes, never inside a
+          // Mirror the repository: cut on runes, never inside a
           // surrogate pair.
           final Runes runes = trimmed.runes;
           nextTitle = runes.length <= conversationTitleLength
@@ -139,7 +139,7 @@ class FakeChatRepository implements ChatRepository {
 
   @override
   Stream<List<ChatMessage>> watchMessages(int conversationId) {
-    // (T-17) mirror the real query: createdAt ASC, id ASC, no role filter.
+    // Mirror the real query: createdAt ASC, id ASC, no role filter.
     return Stream.value(_sortedMessages(conversationId));
   }
 
@@ -205,7 +205,7 @@ class FakeChatRepository implements ChatRepository {
       if (_messages[i].id == id) {
         final ChatMessage updated = _messages[i].copyWith(content: content);
         _messages[i] = updated;
-        // (A-57) mirror the repository: the owning conversation is bumped.
+        // Mirror the repository: the owning conversation is bumped.
         final int index = _conversations.indexWhere(
           (c) => c.id == updated.conversationId,
         );

@@ -8,7 +8,7 @@ import 'package:parley/services/srs/srs_service.dart';
 import 'fake_clock.dart';
 import 'fake_unit_repository.dart';
 
-/// T-16: [FakeUnitRepository.targetWords] / [FakeUnitRepository.recentlyKnown]
+/// [FakeUnitRepository.targetWords] / [FakeUnitRepository.recentlyKnown]
 /// must mirror the real [UnitRepository]. Both are seeded with the same units
 /// and their results are compared (ids in order).
 void main() {

@@ -70,7 +70,7 @@ class FakeTranslateLlm implements LlmClient {
   }
 }
 
-/// In-memory user-dictionary lookup fake (SPEC 5.12).
+/// In-memory user-dictionary lookup fake.
 class FakeUserDictionaryLookup implements UserDictionaryLookup {
   FakeUserDictionaryLookup([Map<String, String> entries = const {}])
     : this.withDetails(entries: entries);
@@ -106,7 +106,7 @@ class FakeUserDictionaryLookup implements UserDictionaryLookup {
   }
 }
 
-/// [MeaningResolver] double whose dictionary lookups are scripted (T-19).
+/// [MeaningResolver] double whose dictionary lookups are scripted.
 class ScriptedMeaningResolver extends MeaningResolver {
   ScriptedMeaningResolver(this.handler)
     : super(

@@ -11,7 +11,7 @@ void main() {
   setUp(setUpChatScreenHarness);
   tearDown(tearDownChatScreenHarness);
 
-  group('ChatScreen voice input (22.1)', () {
+  group('ChatScreen voice input', () {
     String inputText(WidgetTester tester) {
       return tester
           .widget<TextField>(find.byKey(const Key('chatInput')))

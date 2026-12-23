@@ -94,7 +94,7 @@ void main() {
       expect(rows.first.reviewedAt.toUtc(), at.toUtc());
     });
 
-    test('each source round-trips to its SPEC string', () async {
+    test('each source round-trips to its stored string', () async {
       final Unit card = await repo.add(text: 'alpha');
       final Unit chat = await repo.add(text: 'beta');
       final Unit tap = await repo.add(text: 'gamma');
@@ -198,7 +198,7 @@ void main() {
   });
 
   group('ReviewSource', () {
-    test('values match the SPEC column', () {
+    test('values match the stored strings', () {
       expect(ReviewSource.card.value, 'card');
       expect(ReviewSource.chat.value, 'chat');
       expect(ReviewSource.tap.value, 'tap');

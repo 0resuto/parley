@@ -12,7 +12,7 @@ import '../../helpers/fake_dictionary_service.dart';
 import '../../helpers/fake_unit_repository.dart';
 
 /// Fails the dictionary stream until [fail] is cleared, to exercise
-/// Retry (A-50).
+/// Retry.
 class FlakyUnitRepository extends FakeUnitRepository {
   FlakyUnitRepository({required super.clock});
 
@@ -314,7 +314,7 @@ void main() {
       expect(find.text('Add word'), findsWidgets);
     });
 
-    testWidgets('a stream error offers Retry and recovers (A-50)', (
+    testWidgets('a stream error offers Retry and recovers', (
       WidgetTester tester,
     ) async {
       final FlakyUnitRepository flaky = FlakyUnitRepository(clock: clock);
@@ -335,7 +335,7 @@ void main() {
       expect(find.text('Cow'), findsOneWidget);
     });
 
-    testWidgets('relative due labels refresh as time passes (A-50)', (
+    testWidgets('relative due labels refresh as time passes', (
       WidgetTester tester,
     ) async {
       await repo.add(text: 'Cow');

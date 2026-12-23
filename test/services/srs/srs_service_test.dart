@@ -99,7 +99,7 @@ void main() {
     expect(reviewed.toJson(), contains('"phase"'));
   });
 
-  test('int JSON numbers parse as doubles in SrsCard.fromMap (A-59)', () {
+  test('int JSON numbers parse as doubles in SrsCard.fromMap', () {
     final Map<String, dynamic> map = <String, dynamic>{
       'phase': 2,
       'due': '2026-01-01T12:00:00.000Z',
@@ -218,7 +218,7 @@ void main() {
     expect(next.stability, isNotNull);
   });
 
-  test('Rating and CardPhase values match the SPEC columns', () {
+  test('Rating and CardPhase values match the database columns', () {
     expect(Rating.again.value, 1);
     expect(Rating.hard.value, 2);
     expect(Rating.good.value, 3);

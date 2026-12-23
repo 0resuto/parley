@@ -127,7 +127,7 @@ void main() {
   }
 
   ChatController notifier(int id) {
-    // The controller provider is auto-disposed (A-31): keep a listener so
+    // The controller provider is auto-disposed: keep a listener so
     // the state survives between calls in this test.
     container.listen(chatControllerProvider(id), (_, _) {});
     return container.read(chatControllerProvider(id).notifier);
@@ -154,7 +154,7 @@ void main() {
     await db.close();
   });
 
-  group('ChatController 6.3', () {
+  group('ChatController', () {
     test('normal stream persists user and assistant', () async {
       int hooks = 0;
       container.dispose();
@@ -442,28 +442,25 @@ void main() {
       expect(llm.streamCalls, isEmpty);
     });
 
-    test(
-      'the controller is disposed when it has no listeners (A-31)',
-      () async {
-        final int id = await makeConversation();
-        final ProviderSubscription<ChatState> sub = container.listen(
-          chatControllerProvider(id),
-          (_, _) {},
-        );
-        final ChatController first = container.read(
-          chatControllerProvider(id).notifier,
-        );
-        expect(container.exists(chatControllerProvider(id)), isTrue);
+    test('the controller is disposed when it has no listeners', () async {
+      final int id = await makeConversation();
+      final ProviderSubscription<ChatState> sub = container.listen(
+        chatControllerProvider(id),
+        (_, _) {},
+      );
+      final ChatController first = container.read(
+        chatControllerProvider(id).notifier,
+      );
+      expect(container.exists(chatControllerProvider(id)), isTrue);
 
-        sub.close();
-        await container.pump();
-        expect(container.exists(chatControllerProvider(id)), isFalse);
+      sub.close();
+      await container.pump();
+      expect(container.exists(chatControllerProvider(id)), isFalse);
 
-        final ChatController second = container.read(
-          chatControllerProvider(id).notifier,
-        );
-        expect(identical(first, second), isFalse);
-      },
-    );
+      final ChatController second = container.read(
+        chatControllerProvider(id).notifier,
+      );
+      expect(identical(first, second), isFalse);
+    });
   });
 }

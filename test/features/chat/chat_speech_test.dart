@@ -162,7 +162,7 @@ void main() {
     return chats.listMessages(conversations.first.id);
   }
 
-  group('Chat speech 8.2', () {
+  group('Chat speech', () {
     testWidgets('play speaks and stop returns to Play, text unchanged', (
       WidgetTester tester,
     ) async {
@@ -301,8 +301,7 @@ void main() {
 
       await send(tester, 'hi');
 
-      // Speech starts while the background tutor jobs are still running
-      // (A-36).
+      // Speech starts while the background tutor jobs are still running.
       expect(tts.spokenTexts, ['auto hello']);
       expect(find.byIcon(Icons.stop), findsOneWidget);
 

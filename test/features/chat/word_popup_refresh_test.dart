@@ -34,7 +34,7 @@ void main() {
   setUp(setUpWordPopupHarness);
   tearDown(tearDownWordPopupHarness);
 
-  group('WordPopup 6.6', () {
+  group('WordPopup', () {
     testWidgets('wordPopupRetryButton refetches a failed translation', (
       WidgetTester tester,
     ) async {
@@ -57,7 +57,7 @@ void main() {
       await tester.tap(find.byKey(const Key('wordPopupRetryButton')));
       await tester.pumpAndSettle();
 
-      // The retry refetches and shows the successful translation (T-19).
+      // The retry refetches and shows the successful translation.
       expect(find.text('тёлка'), findsOneWidget);
       expect(find.text(const ServerFailure().userMessage), findsNothing);
       expect(find.byKey(const Key('wordPopupRetryButton')), findsNothing);
@@ -102,7 +102,7 @@ void main() {
       expect(lookups, ['cow']);
 
       // A different word in the same widget state refetches, never
-      // keeping the old meaning (T-19).
+      // keeping the old meaning.
       textKey.value = 'milk';
       await tester.pumpAndSettle();
 
@@ -111,7 +111,7 @@ void main() {
       expect(lookups, ['cow', 'milk']);
 
       // Import/enable/remove/reorder: the shown meaning follows the
-      // active sources (T-19).
+      // active sources.
       nextTranslation = 'другое';
       dictionaries.add(<UserDictionary>[
         UserDictionary(

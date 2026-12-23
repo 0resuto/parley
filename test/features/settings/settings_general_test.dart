@@ -195,7 +195,7 @@ void main() {
     return ModelCatalog(dio: dio, delay: (_) async {});
   }
 
-  group('SettingsScreen general (4.5)', () {
+  group('SettingsScreen general', () {
     testWidgets('AI provider field has breathing room below its title', (
       WidgetTester tester,
     ) async {
@@ -531,7 +531,7 @@ void main() {
       expect(find.widgetWithText(Text, 'secret-123'), findsNothing);
     });
 
-    testWidgets('a slow key load does not clobber typing (A-38)', (
+    testWidgets('a slow key load does not clobber typing', (
       WidgetTester tester,
     ) async {
       keys.apiKey = 'stored-key';
@@ -551,18 +551,17 @@ void main() {
       expect(keys.apiKey, 'typed-key');
     });
 
-    testWidgets(
-      'a failing key write shows an error instead of crashing (A-38)',
-      (WidgetTester tester) async {
-        keys.failWrites = true;
-        await pumpSettings(tester);
+    testWidgets('a failing key write shows an error instead of crashing', (
+      WidgetTester tester,
+    ) async {
+      keys.failWrites = true;
+      await pumpSettings(tester);
 
-        await tester.enterText(find.byKey(const Key('apiKeyField')), 'secret');
-        await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('apiKeyField')), 'secret');
+      await tester.pumpAndSettle();
 
-        expect(find.text('Could not save the API key.'), findsOneWidget);
-      },
-    );
+      expect(find.text('Could not save the API key.'), findsOneWidget);
+    });
   });
 }
 

@@ -43,7 +43,7 @@ void main() {
   late FakeChatRepository chats;
 
   setUp(() {
-    // (T-20) In-memory database; close streams synchronously so no drift
+    // In-memory database; close streams synchronously so no drift
     // timer stays pending when the widget tree is disposed.
     db = AppDatabase(
       DatabaseConnection(

@@ -173,7 +173,7 @@ void main() {
     expect(await db.select(db.reviews).get(), isEmpty);
   });
 
-  /// The indexes of A-52/A-55, by name.
+  /// The hot-query indexes, by name.
   Future<List<String>> indexNames(AppDatabase database) {
     return database
         .customSelect(
@@ -185,7 +185,7 @@ void main() {
         .get();
   }
 
-  test('the hot-query indexes are created (A-52)', () async {
+  test('the hot-query indexes are created', () async {
     expect(await indexNames(db), hasLength(5));
   });
 
@@ -220,7 +220,7 @@ void main() {
       expect(reviewRows.first.rating, 3);
       expect(reviewRows.first.source, 'card');
 
-      // 20.1: the dictionary metadata table exists (empty) and the 19.2
+      // The dictionary metadata table exists (empty) and the legacy
       // entries table is gone.
       expect(await migrated.select(migrated.dictionaries).get(), isEmpty);
       final List<String> legacy = await migrated
@@ -231,7 +231,7 @@ void main() {
           .get();
       expect(legacy, isEmpty);
 
-      // A-52: the migration also creates the hot-query indexes.
+      // The migration also creates the hot-query indexes.
       expect(await indexNames(migrated), hasLength(5));
     },
   );

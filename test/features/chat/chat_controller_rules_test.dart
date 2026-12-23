@@ -134,7 +134,7 @@ void main() {
   }
 
   ChatController notifier(int id) {
-    // The controller provider is auto-disposed (A-31): keep a listener so
+    // The controller provider is auto-disposed: keep a listener so
     // the state survives between calls in this test.
     container.listen(chatControllerProvider(id), (_, _) {});
     return container.read(chatControllerProvider(id).notifier);
@@ -161,7 +161,7 @@ void main() {
     await db.close();
   });
 
-  group('ChatController 6.8 update_rules', () {
+  group('ChatController update_rules', () {
     test('successful call writes rules and appends event', () async {
       final int id = await makeConversation();
       await notifier(id).refresh();

@@ -11,7 +11,7 @@ void main() {
   setUp(setUpChatScreenHarness);
   tearDown(tearDownChatScreenHarness);
 
-  group('ChatScreen 6.4', () {
+  group('ChatScreen', () {
     testWidgets('New chat in an empty chat does not create a duplicate', (
       WidgetTester tester,
     ) async {
@@ -20,7 +20,7 @@ void main() {
       expect(find.text('Start a conversation'), findsOneWidget);
 
       // The tap is a no-op: the empty chat already is a new chat, and the
-      // typed draft survives (PLAN 21.1).
+      // typed draft survives.
       await tester.enterText(find.byKey(const Key('chatInput')), 'draft');
       await tester.tap(find.byKey(const Key('chatNewChatButton')));
       await tester.pumpAndSettle();
@@ -213,7 +213,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Start a conversation'), findsOneWidget);
 
-      // The slow Alpha switch finishes last and must be ignored (A-35).
+      // The slow Alpha switch finishes last and must be ignored.
       gated.gate!.complete();
       await tester.pumpAndSettle();
 

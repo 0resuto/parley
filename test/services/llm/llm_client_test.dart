@@ -113,7 +113,7 @@ class NetworkError {
   final DioExceptionType type;
 }
 
-/// A request the adapter never answers (A-12 timeout tests).
+/// A request the adapter never answers (timeout tests).
 class Hang {
   const Hang();
 }
@@ -446,7 +446,7 @@ void main() {
     expect(adapter.requests.single.headers['Authorization'], contains(secret));
   });
 
-  group('timeouts (A-12)', () {
+  group('timeouts', () {
     test('createLlmDio carries the timeout constants', () {
       final Dio dio = createLlmDio();
 

@@ -102,7 +102,7 @@ class FakeNotesLlm implements LlmClient {
 }
 
 /// [FakeNotesLlm] that runs [onComplete] (for example a manual notes edit)
-/// before answering, so tests can race the updater (A-26).
+/// before answering, so tests can race the updater.
 class EditingNotesLlm extends FakeNotesLlm {
   EditingNotesLlm(super.script, {required this.onComplete});
 
@@ -190,7 +190,7 @@ void main() {
     await db.close();
   });
 
-  group('NotesUpdater 7.3', () {
+  group('NotesUpdater', () {
     test('valid result is written and messages marked', () async {
       final int id = await makeConversationWith([
         (ChatRole.user, 'I like football'),

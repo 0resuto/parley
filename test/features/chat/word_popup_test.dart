@@ -16,7 +16,7 @@ void main() {
   setUp(setUpWordPopupHarness);
   tearDown(tearDownWordPopupHarness);
 
-  group('WordPopup 6.6', () {
+  group('WordPopup', () {
     testWidgets('content scrolls in a short sheet at 2x text', (
       WidgetTester tester,
     ) async {

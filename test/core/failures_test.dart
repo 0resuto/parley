@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:parley/core/failures.dart';
 
 void main() {
-  test('every failure exposes its exact SPEC 5.9 message', () {
+  test('every failure exposes its exact message', () {
     expect(
       const OfflineFailure().userMessage,
       'This feature isn\'t available offline.',

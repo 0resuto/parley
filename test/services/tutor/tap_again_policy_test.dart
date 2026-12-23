@@ -31,7 +31,7 @@ void main() {
 
   Future<List<Review>> allReviews() => db.select(db.reviews).get();
 
-  group('TapAgainPolicy 7.2', () {
+  group('TapAgainPolicy', () {
     test('first open rates with Again and source tap', () async {
       final Unit unit = await units.add(text: 'cow');
 

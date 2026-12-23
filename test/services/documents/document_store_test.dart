@@ -18,7 +18,7 @@ void main() {
       expect(await store.versions(DocumentKind.rules), isEmpty);
     });
 
-    test('limits match SPEC 4.4', () async {
+    test('limits match the shared constants', () async {
       final store = MemoryDocumentStore(clock: FakeClock(initial));
 
       expect(store.limitFor(DocumentKind.rules), rulesLimit);
@@ -171,7 +171,7 @@ void main() {
       expect(await s.versions(DocumentKind.rules), isEmpty);
     });
 
-    test('limits match SPEC 4.4', () async {
+    test('limits match the shared constants', () async {
       final s = store(FakeClock(initial));
 
       expect(s.limitFor(DocumentKind.rules), rulesLimit);

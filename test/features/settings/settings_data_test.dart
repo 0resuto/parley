@@ -77,7 +77,7 @@ void main() {
   setUp(() {
     clock = FakeClock(initial);
     repo = FakeUnitRepository(clock: clock);
-    // (T-20) Close streams synchronously so no drift timer stays pending;
+    // Close streams synchronously so no drift timer stays pending;
     // same pattern as `test/app_test.dart`.
     db = AppDatabase(
       DatabaseConnection(
@@ -236,7 +236,7 @@ void main() {
       expect(find.text('Could not read the file.'), findsOneWidget);
     });
 
-    testWidgets('a double tap opens only one picker (A-15)', (
+    testWidgets('a double tap opens only one picker', (
       WidgetTester tester,
     ) async {
       picker.gate = Completer<PickedJsonFile?>();

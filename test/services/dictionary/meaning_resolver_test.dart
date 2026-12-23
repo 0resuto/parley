@@ -107,7 +107,7 @@ void main() {
     await connectivity.dispose();
   });
 
-  group('MeaningResolver chain (5.12)', () {
+  group('MeaningResolver chain', () {
     test('a user dictionary wins over the bundle', () async {
       userDictionaries = FakeUserDictionaryLookup({'bank': 'скамейка'});
 

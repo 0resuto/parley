@@ -44,7 +44,7 @@ Future<void> _pumpDocument(
 }
 
 void main() {
-  group('DocumentScreen (5.3)', () {
+  group('DocumentScreen', () {
     testWidgets('view shows stored text with Edit and History', (
       WidgetTester tester,
     ) async {

@@ -157,7 +157,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  group('ChatScreen 6.8 rules chips', () {
+  group('ChatScreen rules chips', () {
     testWidgets('tool flow shows Rules updated chip', (
       WidgetTester tester,
     ) async {

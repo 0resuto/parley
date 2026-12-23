@@ -12,7 +12,7 @@ void main() {
   setUp(setUpWordPopupHarness);
   tearDown(tearDownWordPopupHarness);
 
-  group('WordPopup 6.6', () {
+  group('WordPopup', () {
     testWidgets('Add saves the word spelling and forms, not a meaning', (
       WidgetTester tester,
     ) async {

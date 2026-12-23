@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:parley/features/chat/rules_tool.dart';
 
 void main() {
-  group('rules_tool 6.8', () {
-    test('tool definition matches SPEC 6.4 verbatim', () {
+  group('rules_tool', () {
+    test('tool definition matches the contract verbatim', () {
       expect(updateRulesTool['type'], 'function');
       final Map<String, dynamic> func =
           updateRulesTool['function'] as Map<String, dynamic>;
@@ -52,7 +52,7 @@ void main() {
       );
     });
 
-    test('too-long message format matches SPEC', () {
+    test('too-long message format matches the contract', () {
       expect(
         updateRulesTooLongResult(6001, 6000),
         'ERROR: too long (6001 > 6000). Shorten it and call again.',

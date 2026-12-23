@@ -22,7 +22,7 @@ void main() {
     }
   });
 
-  group('TempFileShareService (A-37)', () {
+  group('TempFileShareService', () {
     test('shares the file and deletes it afterwards', () async {
       String? sharedPath;
       String? contentAtShareTime;

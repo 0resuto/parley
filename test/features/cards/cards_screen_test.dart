@@ -57,7 +57,7 @@ class StubReviewService extends ReviewService {
     if (pending != null) {
       await pending.future;
     }
-    // (T-18) Go through the real logic so the review row is written.
+    // Go through the real logic so the review row is written.
     return super.rate(unitId, rating, source, at: at);
   }
 
@@ -77,7 +77,7 @@ class StubReviewService extends ReviewService {
   }
 }
 
-/// [UnitRepository] double whose queue load always fails (PLAN 9.1).
+/// [UnitRepository] double whose queue load always fails.
 class FailingDueQueueRepository extends FakeUnitRepository {
   FailingDueQueueRepository({required super.clock});
 
@@ -87,7 +87,7 @@ class FailingDueQueueRepository extends FakeUnitRepository {
   }
 }
 
-/// [UnitRepository] double that fails once, then works (for Retry, 9.1).
+/// [UnitRepository] double that fails once, then works (for Retry).
 class FlakyDueQueueRepository extends FakeUnitRepository {
   FlakyDueQueueRepository({required super.clock});
 
@@ -112,7 +112,7 @@ void main() {
   setUp(() {
     clock = FakeClock(initial);
     repo = FakeUnitRepository(clock: clock);
-    // (T-20) Close streams synchronously so disposing the widget tree leaves
+    // Close streams synchronously so disposing the widget tree leaves
     // no drift timer pending; same pattern as `test/app_test.dart`.
     dummyDb = AppDatabase(
       DatabaseConnection(
@@ -127,8 +127,7 @@ void main() {
   });
 
   /// Mirrors the fake repository units into [dummyDb] so the real
-  /// [ReviewService] insert satisfies the `reviews.unit_id` foreign key
-  /// (T-18).
+  /// [ReviewService] insert satisfies the `reviews.unit_id` foreign key.
   Future<void> seedDatabase() async {
     final List<Unit> units = await repo.watchAll().first;
     for (final Unit unit in units) {

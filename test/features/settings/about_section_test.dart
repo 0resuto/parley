@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:parley/features/settings/about_section.dart';
 
 void main() {
-  test('app version matches pubspec.yaml (A-63)', () {
+  test('app version matches pubspec.yaml', () {
     final String pubspec = File('pubspec.yaml').readAsStringSync();
     final String versionLine = pubspec
         .split('\n')
@@ -20,7 +20,7 @@ void main() {
     expect(AboutSection.appVersion, pubspecVersion);
   });
 
-  testWidgets('about section shows the app version (A-63)', (
+  testWidgets('about section shows the app version', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
