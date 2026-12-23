@@ -165,10 +165,11 @@ pre-commit install --hook-type pre-push
 
 ### Bundled dictionary asset
 
-`assets/dictionary/en_ru.sqlite3` (9.34 MiB, built by
-`python tool/build_dictionary.py <kaikki-english.jsonl>`) is the largest file in
-the repo; the APK stores it deflated (3.67 MiB), and `check-added-large-files`
-exempts it on purpose. Every rebuild adds another ~9.34 MiB blob to the git
+`assets/dictionary/en_ru.sqlite3.gz` (~3.31 MiB compressed, 9.34 MiB unpacked,
+built by `python tool/build_dictionary.py <kaikki-english.jsonl>`) is the
+largest file in the repo; the APK packages the compressed asset, which is
+unpacked into app documents on first launch, and `check-added-large-files`
+exempts it on purpose. Every rebuild adds another ~3.3 MiB blob to the git
 history and must bump `dictionaryAssetVersion` in
 `lib/services/dictionary/dictionary_initializer.dart` so installed apps replace
 their stale copy. This is an accepted trade-off for a fully offline dictionary —
