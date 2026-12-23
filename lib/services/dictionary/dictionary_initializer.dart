@@ -40,9 +40,8 @@ class RootBundleDictionaryLoader implements DictionaryAssetLoader {
 /// The bundled asset is gzipped; it is unpacked into `en_ru.sqlite3` while
 /// copying. The copy is refreshed when the shipped [dictionaryAssetVersion]
 /// changes (or when no version marker exists yet); within one version an
-/// existing non-empty copy is never overwritten. Throws a [FormatException]
-/// when the bundled bytes are not valid gzip, leaving any existing copy
-/// untouched.
+/// existing non-empty copy is never overwritten. The gzip decode runs before
+/// any write, so a decode error leaves any existing copy untouched.
 Future<File> ensureDictionaryFile({
   required DictionaryAssetLoader loader,
   Directory? documentsDir,

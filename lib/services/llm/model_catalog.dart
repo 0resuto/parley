@@ -39,8 +39,8 @@ List<String> parseModelIds(Object? data) {
 /// Fetches available model ids (OpenAI `GET <base>/models`).
 ///
 /// Only the base URL and the API key are required: the model itself is
-/// what the user is picking, so an empty model is fine. Failures follow
-/// Like [DioLlmClient.complete]: 401/403 become [AuthFailure]
+/// what the user is picking, so an empty model is fine. Failures behave like
+/// [DioLlmClient.complete]: 401/403 become [AuthFailure]
 /// without retry, network errors / 429 / 5xx are retried up to 2 times
 /// (waits 1 s then 3 s, injectable so tests are instant). Failures never
 /// contain the API key.
